@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smart Storage AI • Shelf studio</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#202921;font:15px/1.48 Inter,Arial,sans-serif;--ink:#202921;--lime:#d6fc76;--mut:#637067}button,input,select{font:inherit;color:inherit}button,select{border:1px solid #dde0d9;padding:10px 14px;border-radius:12px;cursor:pointer;background:white;font-weight:600}button:hover{box-shadow:0 0 0 2px #90b36e;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}.dark,nav .on{background:var(--ink);color:white;border-color:transparent}.green{background:var(--lime);border-color:transparent}.flex,header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header{justify-content:space-between}header{padding:18px max(4vw,calc(50% - 625px));background:white;border-bottom:1px solid #e6e9e1}.logo{font-size:21px;font-weight:800;letter-spacing:-1px}.logo svg{width:37px;background:#d6fc76;border-radius:12px;padding:7px}nav{gap:3px}nav button{border:0;font-size:14px}main{max-width:1300px;margin:auto;padding:28px 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.16}h2{font-size:22px;letter-spacing:-.8px}h3{font-size:16px}p,small,.muted{color:var(--mut)}small,.tag{font-size:12px}.tag{display:inline-flex;align-items:center;gap:7px;background:#edf1ea;border-radius:22px;padding:6px 11px;font-weight:bold}.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:#51a663}.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:17px;margin:22px 0 16px}.panel,.scene{border-radius:24px;padding:22px;background:white;min-width:0;border:1px solid #e7e9e1}.scene{background:radial-gradient(ellipse at 50% 20%,#fbfcf6,#dae4d9);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.scene svg{width:100%;display:block;overflow:visible}.scene g[role]{cursor:pointer;transition:filter .2s}.scene g[role]:hover{filter:brightness(1.08)}.items,.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.items button{border:2px solid transparent;text-align:left;min-width:0;background:#ffffffc9}.items .sel{border-color:#28372a;background:white}.items b,.big{display:block;font-size:25px;letter-spacing:-1px}.items small{font-weight:400}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{font-size:16px;padding:14px 5px}.line{padding:12px 0;border-bottom:1px solid #edf0ea}.note{margin:12px 0;background:#edf6e6;border-radius:14px;padding:13px;font-size:14px}.warn{background:#fff0d8;color:#884412}.alarm{background:#ffe6d9;color:#923914}select{max-width:100%;font-size:14px}input{accent-color:#3b7246;width:100%}summary{cursor:pointer;font-weight:600;padding:12px 0}label{display:block;margin:10px 0;font-size:14px}.scenario{display:flex;flex-direction:column;gap:6px;padding:18px;align-items:start;text-align:left;border-radius:18px;white-space:normal}.scenario small{font-weight:400}.scenario span{font-size:12px;color:#536453}.panel+.panel,section{margin-top:16px}.layout>.panel{margin:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:13px 12px;border-bottom:1px solid #eceeea}th{font-size:12px;color:var(--mut)}.bar{height:10px;border-radius:10px;background:#edf0ec;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:#449478;border-radius:10px}.mono{font:13px monospace}.tabs{font-size:13px}.tabs button{padding:8px}.space{margin-top:16px}footer{padding:22px 0;color:var(--mut);font-size:12px}dialog{border:none;border-radius:22px;max-width:min(94vw,470px);color:var(--ink)}dialog::backdrop{background:#15251daa}
 @media(max-width:850px){.layout{grid-template-columns:1fr}header{padding:14px 4%}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:13px;padding:9px 8px}main{padding:20px 4%}.panel,.scene{padding:15px}.items button{padding:8px}.items b{font-size:21px}.items small{font-size:11px}.three{grid-template-columns:1fr}.scenario{gap:2px;padding:12px}.logo{font-size:18px}.scene svg{width:108%;margin-left:-4%}.row{gap:7px}.tag{font-size:11px}h2{font-size:20px}}
-</style><header><div class="logo flex"><svg viewBox="0 0 24 24" fill=none stroke="#243123" stroke-width=2><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Smart Storage AI</div><nav id=nav></nav><span class=tag>Simulation</span></header><main id=app></main><dialog id=modal></dialog><script>
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{text-align:left;padding:16px;border-radius:20px;font-size:13px}.tiles b{display:block;font-size:23px;letter-spacing:-1px;margin:5px 0}.product{border-radius:18px;padding:16px;background:#f5f6f1}.productArt{width:100%;border:0;background:transparent}.productArt svg{height:135px;width:100%}.bad{color:#914817}dialog input{padding:7px;border:1px solid #bbb;border-radius:8px}dialog{max-height:90vh}nav button{padding:9px} @media(max-width:850px){.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:10px}.tiles b{font-size:19px}nav{justify-content:start}nav button{padding:7px}}</style><header><div class="logo flex"><svg viewBox="0 0 24 24" fill=none stroke="#243123" stroke-width=2><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Smart Storage AI</div><nav id=nav></nav><span class=tag>Simulation</span></header><main id=app></main><dialog id=modal></dialog><script>
 const names=['Oats','Rice','Tea'],grams=[250,400,255],trial=[[0,-1,0,-248],[1,1,0,398],[2,-1,0,-254],[1,-1,1,-380],[0,1,0,252],[1,1,1,403]]
-const fresh=()=>[3,3,3],diff=(a,b)=>a.reduce((s,n,i)=>s+Math.abs(n-b[i]),0),weight=a=>a.reduce((s,n,i)=>s+n*grams[i],0)
+const fresh=()=>names.map((_,i)=>i<3?3:0),diff=(a,b)=>a.reduce((s,n,i)=>s+Math.abs(n-b[i]),0),weight=a=>a.reduce((s,n,i)=>s+n*grams[i],0)
 function run(rows,t){
 let a=fresh(),b=fresh(),wrong=0,held=0
 for(const [i,d,c,g] of rows){a[i]+=d;if(t!=null&&Math.abs(Math.abs(g)-grams[c])>t){held++;continue}b[c]+=d;wrong+=+(c!==i)}
@@ -41,7 +41,7 @@ function pack(i,x,y){
 let h=[91,110,83][i],color=pal[i]
 return `<g transform="translate(${x} ${y-h})"><ellipse cx="37" cy="${h}" rx="43" ry="7" fill="#243627" opacity=".18"/>
 <path fill="${color}" d="M0 0L15 -9H78V${h-9}L63 ${h}H0Z"/><path fill="#ffffff55" d="M0 0L15 -9H78L63 0Z"/><path fill="#0003" d="M63 0L78 -9V${h-9}L63 ${h}Z"/>
-<rect width="63" height="${h}" fill="url(#shine)"/><text x="31" y="22" font-family="Georgia" font-size="17" font-weight="bold" text-anchor="middle" fill="#fffdf1">${names[i]}</text>
+<rect width="63" height="${h}" fill="url(#shine)"/><text x="31" y="22" font-family="Georgia" font-size="17" font-weight="bold" text-anchor="middle" fill="#fffdf1">${names[i].slice(0,7)}</text>
 <circle cx="31" cy="${h-36}" r="18" fill="#fff9e4"/>
 <g transform="translate(31 ${h-36})" fill="${color}">${i==0?'<path d="M0 13V-12" stroke="#a97422"/>'+[-8,-2,4].map(z=>`<path d="M0 ${z+6}q-9 0 -8 -8q7 1 8 8q9 0 8 -8q-7 1 -8 8"/>`).join(''):i==1?'<path d="M-13 0Q0 -19 13 0M-13 2H13Q9 13 0 12Q-9 13 -13 2"/>':'<path d="M-2 12Q-18 -6 11 -13Q17 9 -2 12M-4 10L8 -8" fill-rule="evenodd"/>'}</g>
 <text x="31" y="${h-7}" font-size="9" text-anchor="middle" fill="white">${grams[i]} g</text></g>`
@@ -50,30 +50,30 @@ function shelf(){return `<svg viewBox="0 0 720 316" aria-label="Interactive shel
 <defs><linearGradient id="shine"><stop stop-color="#ffffff25"/><stop offset=".68" stop-color="#fff0"/><stop offset="1" stop-color="#0001"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#91a29b"/><stop offset="1" stop-color="#42564f"/></linearGradient></defs>
 <ellipse cx="360" cy="282" rx="311" ry="20" fill="#345342" opacity=".12"/>
 <path d="M26 247L89 172H631L694 247V269H26Z" fill="url(#metal)"/><path d="M26 247L89 172H631L694 247Z" fill="#f4f6f0"/>
-<rect x="315" y="251" width="90" height="15" rx="4" fill="#182d26"/><text x="360" y="263" font-size="13" text-anchor="middle" fill="#d6fc76" font-family="monospace">${weight(s.a)} g</text>
+<rect x="315" y="251" width="90" height="15" rx="4" fill="#182d26"/><text x="360" y="263" font-size="13" text-anchor="middle" fill="#d6fc76" font-family="monospace">${s.a.slice(offset,offset+3).reduce((sum,n,j)=>sum+n*grams[offset+j],0)} g</text>
 <path d="M360 0V19" stroke="#34483e" stroke-width="8"/><rect x="332" y="13" width="56" height="29" rx="9" fill="#263a33"/><circle cx="360" cy="28" r="11" fill="#657a73"/><circle cx="360" cy="28" r="7" fill="#122b26"/><circle cx="363" cy="25" r="2" fill="white"/><circle cx="378" cy="22" r="2" fill="#d6fc76"/>
 ${scan?'<path d="M350 42L75 237H645L370 42" fill="#bcff8850" opacity=".45"/>':''}
-${s.a.map((n,i)=>{let x=154+i*206;return `<g role="button" tabindex="0" aria-label="Select ${names[i]}" onclick="pick(${i})" onkeydown="if(event.key==='Enter')pick(${i})">
+${s.a.slice(offset,offset+3).map((n,i)=>{let x=154+i*206;i+=offset;return `<g role="button" tabindex="0" aria-label="Select ${names[i]}" onclick="pick(${i})" onkeydown="if(event.key==='Enter')pick(${i})">
 <rect x="${x-92}" y="61" width="184" height="177" rx="14" fill="transparent" stroke="${i===sku?'#305c48':'none'}" stroke-width="2" stroke-dasharray="6 5"/>
 ${Array.from({length:Math.min(n,5)},(_,j)=>pack(i,x-39+(Math.min(n,5)-1-2*j)*11,203+j*7)).join('')}
-${scan?`<rect x="${x-56}" y="49" width="112" height="24" rx="7" fill="${i===sku?'#223c32':'#ffffffef'}"/><text x="${x}" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="${i===sku?'#d6fc76':'#203329'}">${names[i]} × ${n}</text>`:''}</g>`}).join('')}</svg>`}
+${scan?`<rect x="${x-56}" y="49" width="112" height="24" rx="7" fill="${i===sku?'#223c32':'#ffffffef'}"/><text x="${x}" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="${i===sku?'#d6fc76':'#203329'}">${names[i].slice(0,8)} × ${n}</text>`:''}</g>`}).join('')}</svg>`}
 
-const pages=['Live shelf','Inventory','Experiments','Activity']
-function pick(i){sku=i;draw()}
+const pages=['Live shelf','Inventory','Experiments','Activity','Products','Climate','Assistant']
+function pick(i){sku=i;offset=3*Math.floor(i/3);draw()}
 function act(d){move(s,sku,d,cam<0?sku:cam,noise);draw()}
-function demo(j){sku=[1,1,2][j];cam=j?0:-1;noise=0;s.t=10;act(j===1?1:-1);cam=-1;draw()}
+function demo(j){offset=0;sku=[1,1,2][j];cam=j?0:-1;noise=0;s.t=10;act(j===1?1:-1);cam=-1;draw()}
 function go(i){tab=i;draw();window.scrollTo(0,0)}
 function opts(i){return names.map((n,k)=>`<option value="${k}" ${i===k?'selected':''}>${n} · ${grams[k]} g</option>`).join('')}
 function live(){
 let e=s.log.at(-1),low=names.filter((n,i)=>s.b[i]<s.limit),off=s.hold?'disabled':''
-return `<div class="layout"><div class="scene">
-<div class="row"><b>01 / Weighing platform</b><button class=tabs onclick="scan=!scan;draw()">Labels · ${scan?'On':'Off'}</button></div>
+return `${shelfNav()}<div class="layout"><div class="scene">
+<div class="row"><b>0${1+offset/3} / Weighing platform</b><button class=tabs onclick="scan=!scan;draw()">Labels · ${scan?'On':'Off'}</button></div>
 ${shelf()}
-<div class=items>${names.map((n,i)=>`<button class="${i===sku?'sel':''}" onclick="pick(${i})">${n}<b>${s.a[i]} <small>units</small></b><small>Ledger · ${s.b[i]}</small></button>`).join('')}</div>
+<div class=items>${names.slice(offset,offset+3).map((n,j)=>{let i=j+offset;return `<button class="${i===sku?'sel':''}" onclick="pick(${i})">${n}<b>${s.a[i]} <small>units</small></b><small>Ledger · ${s.b[i]}</small></button>`}).join('')}</div>
 </div><div class=panel><div class=row><h2>${names[sku]}</h2><span class=tag>${grams[sku]} g / unit</span></div>
 <p class=space>Select a package on the shelf</p>
 <div class="pair space"><button ${off||(!s.a[sku]?'disabled':'')} onclick="act(-1)">− Remove</button><button class=green ${off||(s.a[sku]>=12?'disabled':'')} onclick="act(1)">＋ Add</button></div>
-<div class="row line"><span>Platform mass</span><b class=big>${(weight(s.a)/1000).toFixed(3)} kg</b></div>
+<div class="row line"><span>Total mass</span><b class=big>${(weight(s.a)/1000).toFixed(3)} kg</b></div>
 <div class="row line"><span>Last reading</span><b>${e?.g!=null?(e.g>0?'+':'')+e.g+' g':'—'}</b></div>
 <div class="row line"><span>Camera prediction</span><b>${names[e?.c]||'Waiting'}</b></div>
 <div class="note ${s.hold?'warn':diff(s.a,s.b)?'alarm':''}" aria-live=polite>${e?'<b>'+e.status+'</b> · '+(e.reason||'Residual '+e.r+' g / '+e.t+' g tolerance'):'Ready for the first movement.'}
@@ -94,7 +94,7 @@ let data=[2715,...s.log.map(x=>x.weight)],max=Math.max(...data,1)
 return `<section class=panel><div class=row><h2>Physical vs recorded</h2><button onclick="reconcile(s);draw()">Reconcile all counts</button></div><p>Absolute discrepancy · ${diff(s.a,s.b)} units. Recount uses simulated ground truth.</p>
 ${table(['Product','Unit mass','On shelf','Recorded','Difference','Status'],names.map((n,i)=>[n,grams[i]+' g',s.a[i],s.b[i],s.b[i]-s.a[i],s.b[i]<s.limit?'Low stock':'In stock']))}
 <label>Reorder below <select onchange="s.limit=+this.value;draw()">${[1,2,3,4,5,6].map(v=>'<option '+(v===s.limit?'selected':'')+'>'+v+'</option>').join('')}</select> units</label></section>
-<section class=panel><h2>Platform mass</h2><p>Start · 2,715 g &nbsp; / &nbsp; Latest · ${weight(s.a)} g &nbsp; / &nbsp; Peak · ${max} g</p><svg viewBox="0 0 720 155" width="100%"><path d="M10 140H710M10 80H710M10 20H710" stroke="#dfe6dd"/><polyline fill="none" stroke="#257563" stroke-width="3" points="${data.map((n,i)=>(10+700*i/Math.max(1,data.length-1))+','+(140-120*n/max)).join(' ')}"/></svg><small>Each point represents a transaction or recount.</small></section>
+<section class=panel><h2>Total mass</h2><p>Start · 2,715 g &nbsp; / &nbsp; Latest · ${weight(s.a)} g &nbsp; / &nbsp; Peak · ${max} g</p><svg viewBox="0 0 720 155" width="100%"><path d="M10 140H710M10 80H710M10 20H710" stroke="#dfe6dd"/><polyline fill="none" stroke="#257563" stroke-width="3" points="${data.map((n,i)=>(10+700*i/Math.max(1,data.length-1))+','+(140-120*n/max)).join(' ')}"/></svg><small>Each point represents a transaction or recount.</small></section>
 <section class=panel><h2>Threshold crossings</h2>${s.alerts.map(a=>'<div class=line>'+a+'</div>').join('')||'No crossings recorded.'}</section>`}
 let manual=2,custom=10,source=0
 function dataset(){return source?s.log.filter(e=>e.d).map(e=>[e.i,e.d,e.c,e.g]):trial}
@@ -114,11 +114,97 @@ ${table(labHead,stats)}<div class=note>Manual recording deliberately omits every
 <h2>Final discrepancy by policy</h2>${stats.map(([n,w,h,v])=>`<div class="row space"><b>${n}</b><span>${v} units</span></div><div class=bar><i style="width:${100*v/Math.max(1,...stats.map(x=>x[3]))}%"></i></div>`).join('')}</section>
 <section class=panel><h2>Replay input</h2>${table(['Event','SKU','Action','Prediction','Reading (g)'],rows.map(([i,d,c,g],j)=>[j+1,names[i],d>0?'Add':'Remove',names[c],g]))}<p>All methods start with three units per SKU. Recounts and operator corrections are excluded. Error is the sum of absolute per-product differences.</p></section>`}
 function csv(n,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>JSON.stringify(String(x))).join(',')).join('\r\n')],{type:'text/csv'}));a.download='Synthetic_'+n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function save(){try{localStorage.smartShelfV1=JSON.stringify(s);return true}catch{return false}}
+function save(){try{localStorage.storageClimate2=JSON.stringify(env);localStorage.smartShelfV1=JSON.stringify(s);return true}catch{return false}}
 function resetAsk(){$('modal').innerHTML='<h2>Start a new session?</h2><p class=space>Reset counts to three per product and clear this device’s history.</p><div class="flex space"><button onclick="this.closest(\'dialog\').close()">Cancel</button><button class=dark onclick="resetAll()">Reset shelf</button></div>';$('modal').showModal()}
-function resetAll(){s=initial();cam=-1;noise=0;sku=1;$('modal').close();go(0)}
+function resetAll(){offset=0;env.auto=false;drill(0);s=initial();cam=-1;noise=0;sku=1;$('modal').close();go(0)}
+const seedProducts=[['Oats','Grains',250],['Rice','Grains',400],['Tea','Drinks',255],['Coffee','Drinks',200],['Pasta','Grains',500],['Beans','Pulses',350],['Flour','Baking',1000],['Sugar','Baking',500],['Lentils','Pulses',450]]
+function defaults(){return {items:seedProducts.map(([name,cat,g])=>({name,cat,g,min:15,max:25,rh:65,date:''})),temp:22,target:20,rh:48,auto:false,smoke:false,flame:false,log:[]}}
+let env=defaults(),query='',answer='',filter='',offset=0
+try{env=JSON.parse(localStorage.storageClimate2)||env}catch{}
+function sync(){
+names.length=grams.length=0
+env.items.forEach((v,i)=>{names.push(v.name);grams.push(v.g);if(i>=3)pal[i]=['#955536','#b38b28','#904951','#5e86a1','#7d699d','#687e35'][i%6]})
+while(s.a.length<names.length){s.a.push(0);s.b.push(0)}
+}
+sync()
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const fire=()=>env.smoke||env.flame
+function logEnv(msg){env.log.unshift(new Date().toLocaleString()+' · '+msg)}
+function issue(i){
+let v=env.items[i],a=[]
+if(s.b[i]<s.limit)a.push('Low stock')
+if(s.a[i]!==s.b[i])a.push('Count mismatch')
+if(s.a[i]){
+if(env.temp<v.min||env.temp>v.max)a.push('Temperature')
+if(env.rh>v.rh)a.push('Humidity')
+if(v.date){let days=Math.round((Date.parse(v.date)-Date.parse(new Date().toLocaleDateString('sv-SE')))/86400000);if(days<=7)a.push(days<0?'Date passed':days+' days left')}
+}
+return a}
+function dashboard(){
+return `<div class="tiles space">
+<button onclick="go(4)"><small>CATALOGUE ↗</small><b>${names.length} SKUs</b>${s.a.filter(Boolean).length} stocked</button>
+<button onclick="go(5)"><small>CLIMATE ↗</small><b>${env.temp} °C</b>${env.rh}% RH · ${env.auto?'Auto':'Manual'}</button>
+<button class="${fire()?'alarm':''}" onclick="go(5)"><small>FIRE SIMULATION ↗</small><b>${fire()?'Alarm':'Standby'}</b>Test sensors</button>
+<button class=green onclick="go(6)"><small>ASK STORAGE ↗</small><b>Assistant</b>${names.filter((n,i)=>issue(i).length).length} SKUs to check</button></div>
+${fire()?'<div class="note alarm" role=alert><b>SIMULATED FIRE ALARM</b> · '+[env.smoke?'Smoke':'',env.flame?'Flame':''].filter(Boolean).join(' + ')+' signal active. <button onclick="go(5)">Open drill</button></div>':''}`}
+function shelfNav(){return '<div class="flex space">'+Array.from({length:Math.ceil(names.length/3)},(_,k)=>'<button class="'+(k===offset/3?'dark':'')+'" onclick="offset='+3*k+';pick(offset)">Shelf '+(k+1)+'</button>').join('')+'</div>'}
+function catalog(){
+return `<section class=panel><div class=row><h2>Product library</h2><button class=dark onclick="edit(-1)">＋ New product</button></div>
+<div class="flex space"><input style="width:min(100%,310px);padding:12px;border:1px solid #ddd;border-radius:12px" placeholder="Search by product or category" aria-label="Search" oninput="filter=this.value;cards()" value="${esc(filter)}"><small>Tap a package to edit its profile</small></div>
+<div id=cards class="three space">${products()}</div></section>`}
+function cards(){$('cards').innerHTML=products()}
+function products(){return names.map((n,i)=>{let v=env.items[i];if(!(n+' '+v.cat).toLowerCase().includes(filter.toLowerCase()))return ''
+return `<div class=product><div class=row><small>SHELF ${1+Math.floor(i/3)} / ${esc(v.cat)}</small><b>${s.a[i]} units</b></div>
+<button class=productArt onclick="edit(${i})"><svg viewBox="0 0 200 140">${pack(i,61,132)}</svg><h2>${esc(n)}</h2>${v.g} g · ${v.min}–${v.max} °C · ≤ ${v.rh}% RH</button>
+<p>${v.date?'Best before '+v.date:'No date entered'}</p><p class=bad>${issue(i).join(' · ')||'Within profile'}</p>
+<div class="row space"><button onclick="offset=${3*Math.floor(i/3)};sku=${i};go(0)">Inspect ↗</button><div class=flex>${[-1,1].map(d=>'<button '+(s.hold||s.a[i]+d<0||s.a[i]+d>12?'disabled':'')+' onclick="move(s,'+i+','+d+','+i+',0);draw()">'+(d<0?'−':'+')+'</button>').join('')}</div></div></div>`}).join('')||'No matching products.'}
+function edit(i){
+let v=env.items[i]||{name:'',cat:'Pantry',g:250,min:15,max:25,rh:65,date:''}
+$('modal').innerHTML=`<form onsubmit="return profile(event,${i})"><h2>${i<0?'New product':'Storage profile'}</h2><p>Example limits only. Set values from the package label. One batch per SKU.</p>
+${[['name','Product','text'],['cat','Category','text'],['g','Unit mass (g)','number'],['min','Minimum °C','number'],['max','Maximum °C','number'],['rh','Maximum humidity (%)','number'],['date','Best before','date']].map(([k,t,type])=>'<label>'+t+'<input type="'+type+'" name="'+k+'" value="'+esc(v[k])+'" '+(i>=0&&['name','g'].includes(k)?'readonly ':'')+(k==='date'?'':'required ')+'maxlength="28"></label>').join('')}
+<p id=err class=bad></p><div class=row><button type=button onclick="$('modal').close()">Cancel</button><button class=green>Save profile</button></div></form>`;$('modal').showModal()}
+function profile(e,i){
+e.preventDefault();let v=Object.fromEntries(new FormData(e.target));for(let k of ['g','min','max','rh'])v[k]=+v[k]
+v.name=v.name.trim();v.cat=v.cat.trim()
+if(!/^[\p{L}\d][\p{L}\d ._()-]{0,27}$/u.test(v.name)||!v.cat.trim()||names.some((n,j)=>i!==j&&n.toLowerCase()===v.name.toLowerCase())||v.g<31||v.g>50000||v.min>v.max||v.min< -30||v.max>60||v.rh<0||v.rh>100){$('err').textContent='Use a unique name (letters and digits), 31–50000 g, ordered temperatures from −30 to 60 and humidity 0–100.';return false}
+env.items[i<0?names.length:i]=v;sync();filter='';logEnv('Profile saved · '+v.name);$('modal').close();draw();return false}
+function setEnv(k,v){env[k]=v;logEnv(k+' → '+v);draw()}
+function drill(mode){env.smoke=mode===1||mode===3;env.flame=mode>=2;logEnv(['Drill cleared','Smoke test','Flame test','Combined fire drill'][mode]);draw()}
+function climate(){
+let bad=names.filter((n,i)=>issue(i).some(x=>['Temperature','Humidity'].includes(x)))
+return `<div class=layout><div class=panel><h2>Room controls</h2><p>Simulated readings · One shared room</p>
+${[['temp','Temperature',-30,60,'°C'],['target','Thermostat target',-30,60,'°C'],['rh','Humidity',0,100,'%']].map(([k,n,a,b,u])=>`<label class=space>${n} · <output>${env[k]}</output> ${u}<input type=range min=${a} max=${b} value=${env[k]} oninput="this.previousElementSibling.value=this.value" onchange="setEnv('${k}',+this.value)"></label>`).join('')}
+<div class=flex><button class=dark onclick="setEnv('auto',!env.auto)">Auto mode · ${env.auto?'On':'Off'}</button><button onclick="setEnv('temp',env.target)">Apply target now</button></div>
+<p class=space>Auto moves 1 °C every 4 seconds while open. ${env.auto?(env.temp>env.target?'Cooling':env.temp<env.target?'Heating':'At target'):''}</p>
+<div class="note ${bad.length?'warn':''}">${bad.length?'Outside saved limits · '+bad.join(', '):'Stocked products are within configured climate limits.'}</div></div>
+<div class=panel><h2>Fire drill</h2><p>Synthetic signals only. No physical detection or emergency notifications.</p>
+${['Smoke','Flame'].map((n,i)=>'<div class="row line">'+n+' sensor<b>'+(env[i?'flame':'smoke']?'Triggered':'Clear')+'</b></div>').join('')}
+<div class="pair space"><button onclick="drill(1)">Test smoke</button><button onclick="drill(2)">Test flame</button><button class=alarm onclick="drill(3)">Fire scenario</button><button onclick="drill(0)">Clear drill</button></div></div></div><section class=panel><h2>Room history</h2>${env.log.map(l=>'<div class=line>'+esc(l)+'</div>').join('')||'No changes yet.'}</section>`}
+function advice(q){
+let ru=/[а-яё]/i.test(q),tr=(a,b)=>ru?a:b,lines=[],ids=names.map((n,i)=>i).filter(i=>q.toLowerCase().includes(names[i].toLowerCase()))
+if(!ids.length)ids=names.map((n,i)=>i)
+if(fire())lines.push(tr('Активен учебный сигнал пожара. Проверьте вкладку Climate.','A simulated alarm is active. Check Climate.'))
+if(s.hold)lines.push(tr('Подтвердите спорное движение на Live shelf.','Confirm the pending movement on Live shelf.'))
+let stock=ids.filter(i=>s.a[i]),lo=Math.max(...stock.map(i=>env.items[i].min)),hi=Math.min(...stock.map(i=>env.items[i].max)),rh=Math.min(...stock.map(i=>env.items[i].rh))
+let restock=/restock|докуп|пополн/i.test(q),clim=/temperature|температур|climate|влажн/i.test(q)
+if(stock.length&&!restock)lines.push(lo>hi?tr('Диапазоны несовместимы. Разделите товары по зонам.','Profiles conflict. Separate the products into zones.'):tr('По заданным профилям общий диапазон ','Shared profile range ')+lo+'–'+hi+' °C · RH ≤ '+rh+'%. '+tr('Сейчас ','Now ')+env.temp+' °C / '+env.rh+'%. '+(env.temp<lo||env.temp>hi?tr('Пример цели ','Suggested target ')+Math.round((lo+hi)/2)+' °C. ':'')+(env.rh>rh?tr('Влажность выше лимита.','Humidity exceeds limit.'):''))
+for(let i of ids){
+let v=env.items[i],msg=[]
+if(s.a[i]!==s.b[i])msg.push(tr('сверьте остаток','recount first'))
+else if(!clim&&s.b[i]<s.limit)msg.push(tr('до порога не хватает ','restock to threshold: ')+(s.limit-s.b[i]))
+if(!restock&&s.a[i]&&(env.temp<v.min||env.temp>v.max||env.rh>v.rh))msg.push(v.min+'–'+v.max+' °C / ≤ '+v.rh+'%')
+if(!restock&&!clim&&v.date&&s.a[i])msg.push(tr('дата на упаковке ','label date ')+v.date)
+if(msg.length||ids.length===1)lines.push(names[i]+' · '+s.a[i]+tr(' шт. ',' units ')+msg.join(' · '))
+}
+if(restock&&!lines.length)return tr('Пополнение не требуется.','No restock needed.');return lines.join('\n')||tr('Добавьте товар на полку.','Add a product to the shelf.')}
+function ask(q){query=q;draw()}
+function advisor(){return `<section class=panel><h2>Storage assistant</h2><p>Offline rules · Answers use your current inventory and editable example limits. No AI service or verified storage database is connected.</p><div class="flex space"><button onclick="ask('What needs restocking?')">Restock list</button><button onclick="ask('Как настроить температуру?')">На русском</button><select aria-label="Product" onchange="ask(this.value)"><option value="">All items</option>${names.map(n=>'<option>'+n+'</option>').join('')}</select></div>
+<form class="flex space" onsubmit="event.preventDefault();ask(this.elements.q.value)"><input name=q style="flex:1;min-width:160px;padding:13px;border:1px solid #ddd;border-radius:14px" value="${esc(query)}" placeholder="Check Rice or review all products"><button class=dark>Consult</button></form>
+<div class=note style="white-space:pre-line;line-height:2">${esc(advice(query))}</div><p>Include the product name as listed to narrow the report. Otherwise all profiles are checked.</p></section>`}
+
 function draw(){
 $('nav').innerHTML=pages.map((p,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+p+'</button>').join('')
-$('app').innerHTML=`<div class=row><div><small class=mono>STORAGE LAB &nbsp; / &nbsp; 01</small><h1>${['Smart shelf',...pages.slice(1)][tab]}</h1></div><div class=flex><span class=tag>${s.a.reduce((a,b)=>a+b,0)} units · ${s.hold?1:0} pending</span><button onclick="resetAsk()">Reset</button></div></div>`+[live,inventory,lab,()=>'<section class=panel><div class=row><h2>Transaction log</h2><button class=dark onclick="csv(\'Movements\',[head,...records()])">↓ Export CSV</button></div>'+historyTable(s.log.length)+'</section>'][tab]()+'<footer>Synthetic camera and scale · Up to 12 units per SKU · Package stacks are illustrative · '+(save()?'Saved on this device':'Session only')+'</footer>'}
+$('app').innerHTML=`<div class=row><div><small class=mono>STORAGE LAB &nbsp; / &nbsp; 01</small><h1>${['Smart shelf',...pages.slice(1)][tab]}</h1></div><div class=flex><span class=tag>${s.a.reduce((a,b)=>a+b,0)} units · ${s.hold?1:0} pending</span><button onclick="resetAsk()">Reset</button></div></div>`+dashboard()+[live,inventory,lab,()=>'<section class=panel><div class=row><h2>Transaction log</h2><button class=dark onclick="csv(\'Movements\',[head,...records()])">↓ Export CSV</button></div>'+historyTable(s.log.length)+'</section>',catalog,climate,advisor][tab]()+'<footer>Synthetic camera and scale · Up to 12 units per SKU · Package stacks are illustrative · '+(save()?'Saved on this device':'Session only')+'</footer>'}
 draw()
+setInterval(()=>{if(env.auto&&env.temp!==env.target&&!fire()&&!$('modal').open&&!['INPUT','SELECT'].includes(document.activeElement?.tagName)){env.temp+=Math.sign(env.target-env.temp);logEnv('Auto · '+env.temp+' °C');draw()}},4000)
 </script></html>
