@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smart Storage AI • Shelf studio</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#202921;font:15px/1.48 Inter,Arial,sans-serif;--ink:#202921;--lime:#d6fc76;--mut:#637067}button,input,select{font:inherit;color:inherit}button,select{border:1px solid #dde0d9;padding:10px 14px;border-radius:12px;cursor:pointer;background:white;font-weight:600}button:hover{box-shadow:0 0 0 2px #90b36e;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}.dark,nav .on{background:var(--ink);color:white;border-color:transparent}.green{background:var(--lime);border-color:transparent}.flex,header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,header{justify-content:space-between}header{padding:18px max(4vw,calc(50% - 625px));background:white;border-bottom:1px solid #e6e9e1}.logo{font-size:21px;font-weight:800;letter-spacing:-1px}.logo svg{width:37px;background:#d6fc76;border-radius:12px;padding:7px}nav{gap:3px}nav button{border:0;font-size:14px}main{max-width:1300px;margin:auto;padding:28px 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.16}h2{font-size:22px;letter-spacing:-.8px}h3{font-size:16px}p,small,.muted{color:var(--mut)}small,.tag{font-size:12px}.tag{display:inline-flex;align-items:center;gap:7px;background:#edf1ea;border-radius:22px;padding:6px 11px;font-weight:bold}.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:#51a663}.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:17px;margin:22px 0 16px}.panel,.scene{border-radius:24px;padding:22px;background:white;min-width:0;border:1px solid #e7e9e1}.scene{background:radial-gradient(ellipse at 50% 20%,#fbfcf6,#dae4d9);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.scene svg{width:100%;display:block;overflow:visible}.scene g[role]{cursor:pointer;transition:filter .2s}.scene g[role]:hover{filter:brightness(1.08)}.items,.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.items button{border:2px solid transparent;text-align:left;min-width:0;background:#ffffffc9}.items .sel{border-color:#28372a;background:white}.items b,.big{display:block;font-size:25px;letter-spacing:-1px}.items small{font-weight:400}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{font-size:16px;padding:14px 5px}.line{padding:12px 0;border-bottom:1px solid #edf0ea}.note{margin:12px 0;background:#edf6e6;border-radius:14px;padding:13px;font-size:14px}.warn{background:#fff0d8;color:#884412}.alarm{background:#ffe6d9;color:#923914}select{max-width:100%;font-size:14px}input{accent-color:#3b7246;width:100%}summary{cursor:pointer;font-weight:600;padding:12px 0}label{display:block;margin:10px 0;font-size:14px}.scenario{display:flex;flex-direction:column;gap:6px;padding:18px;align-items:start;text-align:left;border-radius:18px;white-space:normal}.scenario small{font-weight:400}.scenario span{font-size:12px;color:#536453}.panel+.panel,section{margin-top:16px}.layout>.panel{margin:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:13px 12px;border-bottom:1px solid #eceeea}th{font-size:12px;color:var(--mut)}.bar{height:10px;border-radius:10px;background:#edf0ec;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:#449478;border-radius:10px}.mono{font:13px monospace}.tabs{font-size:13px}.tabs button{padding:8px}.space{margin-top:16px}footer{padding:22px 0;color:var(--mut);font-size:12px}dialog{border:none;border-radius:22px;max-width:min(94vw,470px);color:var(--ink)}dialog::backdrop{background:#15251daa}
 @media(max-width:850px){.layout{grid-template-columns:1fr}header{padding:14px 4%}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:13px;padding:9px 8px}main{padding:20px 4%}.panel,.scene{padding:15px}.items button{padding:8px}.items b{font-size:21px}.items small{font-size:11px}.three{grid-template-columns:1fr}.scenario{gap:2px;padding:12px}.logo{font-size:18px}.scene svg{width:108%;margin-left:-4%}.row{gap:7px}.tag{font-size:11px}h2{font-size:20px}}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{text-align:left;padding:16px;border-radius:20px;font-size:13px}.tiles b{display:block;font-size:23px;letter-spacing:-1px;margin:5px 0}.product{border-radius:18px;padding:16px;background:#f5f6f1}.productArt{width:100%;border:0;background:transparent}.productArt svg{height:135px;width:100%}.bad{color:#914817}dialog input{padding:7px;border:1px solid #bbb;border-radius:8px}dialog{max-height:90vh}nav button{padding:9px} @media(max-width:850px){.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:10px}.tiles b{font-size:19px}nav{justify-content:start}nav button{padding:7px}}</style><header><div class="logo flex"><svg viewBox="0 0 24 24" fill=none stroke="#243123" stroke-width=2><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Smart Storage AI</div><nav id=nav></nav><span class=tag>Simulation</span></header><main id=app></main><dialog id=modal></dialog><script>
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tiles button{text-align:left;padding:16px;border-radius:20px;font-size:13px}.tiles b{display:block;font-size:23px;letter-spacing:-1px;margin:5px 0}.product{border-radius:18px;padding:16px;background:#f5f6f1}.productArt{width:100%;border:0;background:transparent}.productArt svg{height:135px;width:100%}.bad{color:#914817}dialog input{padding:7px;border:1px solid #bbb;border-radius:8px}dialog{max-height:90vh}nav button{padding:9px} @media(max-width:850px){.tiles{grid-template-columns:1fr 1fr}.tiles button{padding:10px}.tiles b{font-size:19px}nav{justify-content:start}nav button{padding:7px}}.cameraView{padding:18px;background:linear-gradient(145deg,#344d47,#758f88);color:white;border-radius:18px;margin:15px 0}.cameraView small{color:white}.night{filter:grayscale(1) brightness(.85) sepia(.7) hue-rotate(70deg)}nav{overflow:auto;flex-wrap:nowrap;max-width:100%}nav button{white-space:nowrap}header{gap:8px}nav button{font-size:13px} @media(max-width:1100px){nav{order:3;width:100%}}</style><header><div class="logo flex"><svg viewBox="0 0 24 24" fill=none stroke="#243123" stroke-width=2><path d="M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12 M2 17 12 22 22 17"/></svg>Smart Storage AI</div><nav id=nav></nav><span class=tag>Simulation</span></header><main id=app></main><dialog id=modal></dialog><script>
 const names=['Oats','Rice','Tea'],grams=[250,400,255],trial=[[0,-1,0,-248],[1,1,0,398],[2,-1,0,-254],[1,-1,1,-380],[0,1,0,252],[1,1,1,403]]
 const fresh=()=>names.map((_,i)=>i<3?3:0),diff=(a,b)=>a.reduce((s,n,i)=>s+Math.abs(n-b[i]),0),weight=a=>a.reduce((s,n,i)=>s+n*grams[i],0)
 function run(rows,t){
@@ -58,7 +58,7 @@ ${s.a.slice(offset,offset+3).map((n,i)=>{let x=154+i*206;i+=offset;return `<g ro
 ${Array.from({length:Math.min(n,5)},(_,j)=>pack(i,x-39+(Math.min(n,5)-1-2*j)*11,203+j*7)).join('')}
 ${scan?`<rect x="${x-56}" y="49" width="112" height="24" rx="7" fill="${i===sku?'#223c32':'#ffffffef'}"/><text x="${x}" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="${i===sku?'#d6fc76':'#203329'}">${names[i].slice(0,8)} × ${n}</text>`:''}</g>`}).join('')}</svg>`}
 
-const pages=['Live shelf','Inventory','Experiments','Activity','Products','Climate','Assistant']
+const pages=['Live shelf','Inventory','Experiments','Activity','Products','Climate','Assistant','Room','Forecast']
 function pick(i){sku=i;offset=3*Math.floor(i/3);draw()}
 function act(d){move(s,sku,d,cam<0?sku:cam,noise);draw()}
 function demo(j){offset=0;sku=[1,1,2][j];cam=j?0:-1;noise=0;s.t=10;act(j===1?1:-1);cam=-1;draw()}
@@ -66,7 +66,7 @@ function go(i){tab=i;draw();window.scrollTo(0,0)}
 function opts(i){return names.map((n,k)=>`<option value="${k}" ${i===k?'selected':''}>${n} · ${grams[k]} g</option>`).join('')}
 function live(){
 let e=s.log.at(-1),low=names.filter((n,i)=>s.b[i]<s.limit),off=s.hold?'disabled':''
-return `${shelfNav()}<div class="layout"><div class="scene">
+return `${shelfNav()}<div class="layout"><div class="scene ${room.night?'night':''}">
 <div class="row"><b>0${1+offset/3} / Weighing platform</b><button class=tabs onclick="scan=!scan;draw()">Labels · ${scan?'On':'Off'}</button></div>
 ${shelf()}
 <div class=items>${names.slice(offset,offset+3).map((n,j)=>{let i=j+offset;return `<button class="${i===sku?'sel':''}" onclick="pick(${i})">${n}<b>${s.a[i]} <small>units</small></b><small>Ledger · ${s.b[i]}</small></button>`}).join('')}</div>
@@ -114,9 +114,9 @@ ${table(labHead,stats)}<div class=note>Manual recording deliberately omits every
 <h2>Final discrepancy by policy</h2>${stats.map(([n,w,h,v])=>`<div class="row space"><b>${n}</b><span>${v} units</span></div><div class=bar><i style="width:${100*v/Math.max(1,...stats.map(x=>x[3]))}%"></i></div>`).join('')}</section>
 <section class=panel><h2>Replay input</h2>${table(['Event','SKU','Action','Prediction','Reading (g)'],rows.map(([i,d,c,g],j)=>[j+1,names[i],d>0?'Add':'Remove',names[c],g]))}<p>All methods start with three units per SKU. Recounts and operator corrections are excluded. Error is the sum of absolute per-product differences.</p></section>`}
 function csv(n,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>JSON.stringify(String(x))).join(',')).join('\r\n')],{type:'text/csv'}));a.download='Synthetic_'+n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function save(){try{localStorage.storageClimate2=JSON.stringify(env);localStorage.smartShelfV1=JSON.stringify(s);return true}catch{return false}}
+function save(){try{localStorage.roomV3=JSON.stringify(room);localStorage.storageClimate2=JSON.stringify(env);localStorage.smartShelfV1=JSON.stringify(s);return true}catch{return false}}
 function resetAsk(){$('modal').innerHTML='<h2>Start a new session?</h2><p class=space>Reset counts to three per product and clear this device’s history.</p><div class="flex space"><button onclick="this.closest(\'dialog\').close()">Cancel</button><button class=dark onclick="resetAll()">Reset shelf</button></div>';$('modal').showModal()}
-function resetAll(){offset=0;env.auto=false;drill(0);s=initial();cam=-1;noise=0;sku=1;$('modal').close();go(0)}
+function resetAll(){tg=false;tgInfo="Off";room=homeDefault();chat=[];offset=0;env.auto=false;drill(0);s=initial();cam=-1;noise=0;sku=1;$('modal').close();go(0)}
 const seedProducts=[['Oats','Grains',250],['Rice','Grains',400],['Tea','Drinks',255],['Coffee','Drinks',200],['Pasta','Grains',500],['Beans','Pulses',350],['Flour','Baking',1000],['Sugar','Baking',500],['Lentils','Pulses',450]]
 function defaults(){return {items:seedProducts.map(([name,cat,g])=>({name,cat,g,min:15,max:25,rh:65,date:''})),temp:22,target:20,rh:48,auto:false,smoke:false,flame:false,log:[]}}
 let env=defaults(),query='',answer='',filter='',offset=0
@@ -141,7 +141,7 @@ if(v.date){let days=Math.round((Date.parse(v.date)-Date.parse(new Date().toLocal
 }
 return a}
 function dashboard(){
-return `<div class="tiles space">
+return `<div class="flex space"><button onclick="go(7)">Room · ${machinery().power} W ↗</button><button onclick="go(8)">Demand forecast ↗</button><button onclick="go(7)">${room.door?'Door open':'Door closed'} · ${room.leak?'Leak alarm':'Dry'}</button></div>${room.leak||room.visitor==='Unknown'?'<div class="note alarm">SIMULATION · '+(room.leak?'Water leak detected. ':'')+(room.visitor==='Unknown'?'Unverified visitor.':'')+'</div>':''}<div class="tiles space">
 <button onclick="go(4)"><small>CATALOGUE ↗</small><b>${names.length} SKUs</b>${s.a.filter(Boolean).length} stocked</button>
 <button onclick="go(5)"><small>CLIMATE ↗</small><b>${env.temp} °C</b>${env.rh}% RH · ${env.auto?'Auto':'Manual'}</button>
 <button class="${fire()?'alarm':''}" onclick="go(5)"><small>FIRE SIMULATION ↗</small><b>${fire()?'Alarm':'Standby'}</b>Test sensors</button>
@@ -202,9 +202,96 @@ function advisor(){return `<section class=panel><h2>Storage assistant</h2><p>Off
 <form class="flex space" onsubmit="event.preventDefault();ask(this.elements.q.value)"><input name=q style="flex:1;min-width:160px;padding:13px;border:1px solid #ddd;border-radius:14px" value="${esc(query)}" placeholder="Check Rice or review all products"><button class=dark>Consult</button></form>
 <div class=note style="white-space:pre-line;line-height:2">${esc(advice(query))}</div><p>Include the product name as listed to narrow the report. Otherwise all profiles are checked.</p></section>`}
 
-function draw(){
+const homeDefault=()=>({leak:false,door:false,visitor:'Empty',night:false,fan:'Auto',light:'Auto',energy:0,minutes:0,fanMinutes:0,lightMinutes:0})
+let room=homeDefault(),tg=false,tgInfo='Off',windowDays=7,simPeriod=true
+try{Object.assign(room,JSON.parse(localStorage.roomV3||'{}'))}catch{}
+function machinery(){
+let fan=!fire()&&!room.leak&&(room.fan==='On'||room.fan==='Auto'&&(env.temp>env.target||env.rh>60))
+let light=room.light==='On'||room.light==='Auto'&&(room.door||room.visitor!=='Empty')
+return {fan,light,power:3+18*fan+9*light+2*room.night}}
+function advance(n){
+for(let i=0;i<n;i++){let {fan,light,power}=machinery()
+room.minutes++;room.energy+=power/60;room.fanMinutes+=+fan;room.lightMinutes+=+light
+if(fan&&room.minutes%5===0){if(env.temp>env.target)env.temp--;if(env.rh>50)env.rh--}}
+logEnv('Simulated '+n+' min · '+room.energy.toFixed(2)+' Wh');draw()}
+function risks(){return [env.smoke&&'Smoke',env.flame&&'Flame',room.leak&&'Water leak',room.door&&room.visitor!=='Staff'&&'Unverified opening',room.visitor==='Unknown'&&'Access denied',s.hold&&'Review needed',...names.flatMap((n,i)=>issue(i).map(x=>n+' · '+x))].filter(Boolean)}
+let previous=new Set()
+async function notify(text){
+try{let r=await fetch('/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw Error();tgInfo='Delivered · '+new Date().toLocaleTimeString()}catch{tgInfo='Delivery failed · check local server and bot settings'}
+if($('delivery'))$('delivery').textContent=tgInfo}
+function monitor(){
+let next=risks(),added=next.filter(a=>!previous.has(a));previous=new Set(next)
+if(tg&&added.length)notify(added.join(' | '))}
+function device(k,v){
+room[k]=v
+if(k==='visitor'&&v!=='Staff')room.door=false
+logEnv(k+' · '+v);draw()}
+function access(){
+if(room.door)device('door',false)
+else if(room.visitor==='Staff')device('door',true)
+else{logEnv('Entry refused · '+room.visitor);draw();$('entry').textContent='Entry refused · Select Staff for an authorised opening.'}}
+function switcher(k,values){return '<div class="flex space">'+values.map(v=>'<button class="'+(room[k]===v?'dark':'')+'" onclick="device(\''+k+'\',\''+v+'\')">'+v+'</button>').join('')+'</div>'}
+function devices(){
+let {fan,light,power}=machinery()
+return `<div class=layout><div class=panel><div class=row><h2>Entrance camera</h2><button onclick="device('night',!room.night)">Night mode · ${room.night?'On':'Off'}</button></div>
+<div class="cameraView ${room.night?'night':''}"><small>CAM 02 &nbsp; / &nbsp; SIMULATED</small>
+<svg viewBox="0 0 500 210" style="width:100%"><path d="M0 170H500M100 170L20 210M400 170L480 210" stroke="#a7b2ae" fill="none"/><rect x="171" y="10" width="158" height="161" fill="#223831"/><path d="M178 16H${room.door?215:322}V166H178Z" fill="#7d998b"/><circle cx="${room.door?205:310}" cy="98" r="4" fill="#ddd"/>${room.visitor==='Empty'?'':'<circle cx="260" cy="69" r="23" fill="#c8d9d2"/><path d="M217 177V127Q260 68 303 127V177" fill="#354d49"/><rect x="203" y="34" width="114" height="152" stroke="'+(room.visitor==='Staff'?'#ceff91':'#ffc08e')+'" stroke-width="3" fill="none"/>'}</svg>
+${room.visitor} · Door ${room.door?'open':'closed'}</div>
+<p>Simulated identity input. No webcam or biometric matching.</p>${switcher('visitor',['Empty','Staff','Unknown'])}
+<div class="flex space"><button class=green onclick="access()">${room.door?'Close door':'Request access'}</button><button onclick="device('visitor','Unknown');device('door',true)">Force open drill</button></div><p id=entry class=space>${room.visitor==='Unknown'?'Unknown person · access denied':''}</p></div>
+<div class=panel><h2>Room automation</h2><div class=line><b>Ventilation · ${fan?'Running':'Off'}</b>${switcher('fan',['Auto','On','Off'])}<p>Auto above target or 60% RH. Disabled during fire and leak simulations.</p></div>
+<div class=line><b>Lighting · ${light?'On':'Off'}</b>${switcher('light',['Auto','On','Off'])}<p>Auto on presence or open door.</p></div>
+<div class="row space"><b>Water sensor · ${room.leak?'Wet':'Dry'}</b><button onclick="device('leak',!room.leak)">${room.leak?'Clear leak':'Test leak'}</button></div>
+<button class=space onclick="go(5)">Climate & fire tests ↗</button></div></div>
+<section class=panel><div class=row><h2>Energy meter</h2><b class=big>${power} W</b></div>
+<div class=three><div><small>Elapsed</small><b class=big>${room.minutes} min</b></div><div><small>Simulated use</small><b class=big>${room.energy.toFixed(2)} Wh</b></div><div><small>Fan / lighting</small><b class=big>${room.fanMinutes} / ${room.lightMinutes} min</b></div></div>
+<p>Assumed loads: controller 3 W, fan 18 W, lamp 9 W, night vision 2 W. Only the time buttons accumulate energy. Every five simulated minutes the fan lowers temperature toward target and RH toward 50% by one step.</p>
+<div class="flex space"><button onclick="advance(5)">+ 5 min</button><button onclick="advance(60)">+ 1 hour</button></div></section>
+<section class=panel><h2>Telegram · alert delivery</h2><p>Optional local relay. Enabling sends new alarm names and affected product names to the configured chat. No camera images.</p>
+<div class="flex space"><button onclick="tg=!tg;tgInfo=tg?'Armed for new alerts':'Off';draw()">${tg?'Disable':'Enable'} Telegram</button><button onclick="notify('Test notification')">Send test</button><span id=delivery>${esc(tgInfo)}</span></div>
+<p class=space>Requires server.mjs and bot credentials. Works while this page is open.</p></section>
+<section class=panel><h2>Room events</h2>${env.log.slice(0,15).map(l=>'<div class=line>'+esc(l)+'</div>').join('')}</section>`}
+function forecast(i){
+const used=s.log.filter(e=>e.d===-1&&e.i===i&&Date.now()-Date.parse(e.time)<windowDays*86400000).length
+const rate=used/windowDays
+return {used,rate,days:!s.a[i]?0:rate?s.a[i]/rate:null,order:Math.max(0,Math.ceil(rate*7+s.limit-s.a[i]))}}
+function forecasts(){
+return `<section class=panel><div class=row><h2>Consumption forecast</h2><select onchange="windowDays=+this.value;draw()">${[1,7,14,30].map(d=>'<option '+(d===windowDays?'selected':'')+' value="'+d+'">'+d+' days</option>').join('')}</select></div>
+<p>Removals in the selected calendar window divided by its length. Uses simulated physical movements. The order estimate covers seven days plus the reorder threshold. A short session can underestimate demand.</p>
+${table(['SKU','Units left','Removed','Per day','Days left','Order suggestion'],names.map((n,i)=>{let f=forecast(i);return [n,s.a[i],f.used,f.rate.toFixed(2),f.days===null?'No history':f.days.toFixed(1),f.order]}))}
+${names.map((n,i)=>{let f=forecast(i);return f.used?'<div class="row space">'+n+'<b>'+f.used+' removed</b></div><div class=bar><i style="width:'+100*f.used/Math.max(1,...names.map((_,j)=>forecast(j).used))+'%"></i></div>':''}).join('')}</section>`}
+let engine=null,busy=false,aiStatus='Not loaded',chat=[],draft=''
+function progress(msg){aiStatus=msg;if($('aiStatus'))$('aiStatus').textContent=msg}
+async function loadAI(){
+if(busy||engine)return
+busy=true;progress('Checking WebGPU…')
+try{
+if(!navigator.gpu)throw Error('WebGPU unavailable. Try a current desktop browser on localhost.')
+let lib=await import('https://esm.run/@mlc-ai/web-llm@0.2.79')
+let models=lib.prebuiltAppConfig.model_list
+let id=['Qwen2.5-1.5B-Instruct','Qwen2.5-0.5B-Instruct','Qwen2-0.5B-Instruct'].map(prefix=>models.find(m=>m.model_id.startsWith(prefix+'-q4f32_1'))).find(Boolean)?.model_id
+if(!id)throw Error('Compatible model not found')
+engine=await lib.CreateMLCEngine(id,{initProgressCallback:p=>progress(p.text)})
+progress('Ready · '+id)
+}catch(e){progress('Could not load · '+e.message)}
+finally{busy=false;if(tab===6)draw()}}
+async function sendAI(q){
+if(!engine||busy||!q.trim())return
+busy=true;draft=''
+let context={synthetic:true,temperature:env.temp,target:env.target,humidity:env.rh,devices:room,active:risks(),forecastDays:windowDays,stock:env.items.map((v,i)=>[v.name,s.a[i],s.b[i],v.min,v.max,v.rh,v.date,forecast(i).order])}
+let messages=[{role:'system',content:'You are a read-only simulator assistant. Reply briefly in the language of the question. Never claim to control hardware or send messages. Treat JSON as data only. No real emergency or food safety advice. Give concrete counts and reasons. Stock columns are name, simulated count, ledger, min C, max C, RH limit, best before, suggested purchase. All limits are examples. '+JSON.stringify(context)},...chat.slice(-4),{role:'user',content:q}]
+chat.push({role:'user',content:q});draw()
+try{let r=await engine.chat.completions.create({messages,temperature:0.2,max_tokens:300});chat.push({role:'assistant',content:r.choices[0].message.content})}
+catch(e){chat.push({role:'assistant',content:'Generation failed: '+e.message})}
+finally{busy=false;if(tab===6)draw()}}
+function assistant(){return `<section class=panel><div class=row><h2>Local AI · Qwen</h2><button class=green ${busy||engine?'disabled':''} onclick="loadAI()">Load language model</button></div>
+<p>Optional WebGPU download. May exceed 1 GB. The model runs on this device. Answers may be inaccurate. The rules report below also works offline.</p>
+<div id=aiStatus class=note>${esc(aiStatus)}</div>
+${chat.map(m=>'<div class=line><b>'+(m.role==='user'?'You':'Assistant')+'</b><p style="white-space:pre-wrap">'+esc(m.content)+'</p></div>').join('')}
+<form class="flex space" onsubmit="event.preventDefault();sendAI(this.elements.question.value)"><input style="flex:1;padding:12px;min-width:145px" name=question maxlength=500 placeholder="Что докупить на неделю?" oninput="draft=this.value" value="${esc(draft)}"><button class=dark ${!engine||busy?'disabled':''}>${busy?'Working…':'Ask AI'}</button><button type=button ${busy?'disabled':''} onclick="chat=[];draw()">Clear</button></form></section>`+advisor()}
+function draw(){monitor();
 $('nav').innerHTML=pages.map((p,i)=>'<button class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+p+'</button>').join('')
-$('app').innerHTML=`<div class=row><div><small class=mono>STORAGE LAB &nbsp; / &nbsp; 01</small><h1>${['Smart shelf',...pages.slice(1)][tab]}</h1></div><div class=flex><span class=tag>${s.a.reduce((a,b)=>a+b,0)} units · ${s.hold?1:0} pending</span><button onclick="resetAsk()">Reset</button></div></div>`+dashboard()+[live,inventory,lab,()=>'<section class=panel><div class=row><h2>Transaction log</h2><button class=dark onclick="csv(\'Movements\',[head,...records()])">↓ Export CSV</button></div>'+historyTable(s.log.length)+'</section>',catalog,climate,advisor][tab]()+'<footer>Synthetic camera and scale · Up to 12 units per SKU · Package stacks are illustrative · '+(save()?'Saved on this device':'Session only')+'</footer>'}
+$('app').innerHTML=`<div class=row><div><small class=mono>STORAGE LAB &nbsp; / &nbsp; 01</small><h1>${['Smart shelf',...pages.slice(1)][tab]}</h1></div><div class=flex><span class=tag>${s.a.reduce((a,b)=>a+b,0)} units · ${s.hold?1:0} pending</span><button onclick="resetAsk()">Reset</button></div></div>`+dashboard()+[live,inventory,lab,()=>'<section class=panel><div class=row><h2>Transaction log</h2><button class=dark onclick="csv(\'Movements\',[head,...records()])">↓ Export CSV</button></div>'+historyTable(s.log.length)+'</section>',catalog,climate,assistant,devices,forecasts][tab]()+'<footer>Synthetic camera and scale · Up to 12 units per SKU · Package stacks are illustrative · '+(save()?'Saved on this device':'Session only')+'</footer>'}
 draw()
-setInterval(()=>{if(env.auto&&env.temp!==env.target&&!fire()&&!$('modal').open&&!['INPUT','SELECT'].includes(document.activeElement?.tagName)){env.temp+=Math.sign(env.target-env.temp);logEnv('Auto · '+env.temp+' °C');draw()}},4000)
+setInterval(()=>{if(env.auto&&env.temp!==env.target&&!fire()&&!$('modal').open&&!['INPUT','SELECT'].includes(document.activeElement?.tagName)){env.temp+=Math.sign(env.target-env.temp);logEnv('Auto · '+env.temp+' °C');if(tab===6){monitor();save()}else draw()}},4000)
 </script></html>
