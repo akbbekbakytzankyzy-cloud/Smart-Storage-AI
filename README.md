@@ -1,24 +1,26 @@
-# Smart Storage AI
+# Storix AI · Industrial operations simulator
 
-[Download ZIP](https://github.com/akbbekbakytzankyzy-cloud/Smart-Storage-AI/archive/refs/heads/main.zip). Extract it and open index.html for the basic simulator. Session data stay in the browser. The camera, detection, access decisions, environmental controls, energy and alarms are simulations, not real safety or access devices.
+Graduation project: **AI-Assisted Embedded Smart Storage Room Automation System**.
 
-## Extended demo
-With Node 20+ installed, run `node server.mjs` in the extracted directory and open http://127.0.0.1:8787. No npm install.
+[Download ZIP](https://github.com/akbbekbakytzankyzy-cloud/Smart-Storage-AI/archive/refs/heads/main.zip), extract and open **index.html** in a browser. The previous three-product thesis experiment is preserved in **lab.html**.
 
-* Room → Unknown → Request access, then Staff → Request access. Test water leaks, lighting, ventilation, night view and energy time steps. Climate contains the fire drill.
-* Forecast uses simulated withdrawals over a selectable calendar window. This extrapolation is not a validated prediction.
-* Assistant → Load language model. Requires WebGPU and a large initial download from external providers (WebLLM via esm.run and model assets). The Qwen chat uses this browser's simulation snapshot. The separate rule report requires no download.
-* Telegram is optional. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the local process environment before starting the server. Never commit them. Start a chat with the bot first. Room → Send test sends a real message. Enable Telegram to send new simulated alert labels and product names to that chat while the tab is running. There is no retry queue. Do not expose this server to the network.
+## Five-minute demonstration
 
-## Demo walkthrough
+1. Click a zone on the isometric site plan. The four areas start as raw materials, fabrication, assembly and dispatch. Rename them in Settings.
+2. In Inventory select Raw materials, choose Steel coil → Move → Transfer and move 50 kg to Fabrication. The enterprise value stays at ₸8,388,700. An Issue of 10 kg from Fabrication then reduces the value by ₸3,400. Check Activity and export CSV.
+3. Edit a daily use rate or lead time. Purchasing separates procurement from finished goods to produce. Change the planning horizon, labour assumptions and installation cost.
+4. Choose a zone and simulate a visitor, leak, gas, smoke, flame or climate change. Room systems records estimated energy for explicit simulated time steps. Set the tariff and zone load in Settings.
+5. Vision compares a manually selected label and measured mass for one unit. Compare one kg of steel with a deliberately incorrect label. This bench test leaves the ledger unchanged.
 
-1. Remove rice. The shelf, weight, recorded quantities and shortage alerts update together.
-2. Simulate a false camera label for rice. Inspect the mass mismatch and resolve the pending transaction.
-3. Compare oats (250 g) and tea (255 g). A 10 g tolerance can let a wrong label through. Reconcile the shelf to correct accumulated drift.
-4. Open the experiment to compare the same six synthetic events under different policies. Export CSV for analysis.
+## Assumptions
 
-All data are simulated. The visual detector and HX711 are represented by editable inputs. No trained model or hardware is connected.
+Site and item names, stock, rates, loads and prices are fictional. Occupancy is the sum of rounded-up SKU quantities divided by units per location, calculated separately per zone. The map is a schematic. Days remaining = site quantity / assumed daily usage. Reorder flag = stock at or below lead-time demand plus reserve. Target quantity covers the planning horizon plus lead time and reserve. These calculations do not model bills of materials or supplier constraints.
 
-## Measurement protocol
+This browser-local demo has no real access enforcement, physical sensors, emergency response, ERP integration or biometric identification. Keep data synthetic. Storage is per browser and origin.
 
-Each SKU starts at three units. The baseline uses the predicted label and sign of the weight delta. The hybrid method also requires the absolute mass residual to be within tolerance. The live mode pauses for review. The experiment skips deferred updates and continues replay, preserving the thesis protocol. Error is the sum of absolute per-SKU inventory differences.
+## Optional services
+
+Use Node 20+ to run `node server.mjs` inside the extracted folder. Open http://127.0.0.1:8787.
+
+- **AI assistant**: choose Load language model. WebGPU and an initial external download of over 1 GB may be required. Qwen uses a browser-local snapshot including at most 30 SKUs. Check output against Purchasing. The deterministic briefing works without the model.
+- **Telegram**: set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the terminal environment before starting the server. Never commit secrets. Start the bot chat first. Room systems → Send test sends a real message. Enable Telegram forwards new simulated alert labels while the page is open. No retry queue. Keep the server on loopback.
