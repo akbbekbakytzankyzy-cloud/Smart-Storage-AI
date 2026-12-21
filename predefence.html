@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Storix · Room diagnostics</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#f1f5f3;color:#10323a;font:16px/1.5 Arial}h1,h2,p{margin:0 0 12px}small{letter-spacing:1px}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-1.5px}section{background:white;margin-top:15px;padding:22px;border-radius:18px}button,select{font:inherit;background:white;color:inherit;border:1px solid #bbcfc7;border-radius:11px;padding:10px;margin:4px;cursor:pointer}button:hover,button.on{background:#bfea9f}#meters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}b{display:block;font-size:26px}#diagnosis{background:#10323a;color:white}#diagnosis strong{color:#bfea9f}li{margin:6px 0}svg{width:100%;height:115px}#readout{margin-top:12px} @media(max-width:650px){#meters{grid-template-columns:1fr 1fr}section{padding:15px}}</style>
+<small>STORIX AI &nbsp; / &nbsp; RULE-BASED SIMULATION</small><h1>Rented room diagnostics</h1>
+<p>All readings and limits are synthetic. No live hardware or trained model.</p>
+<section><label>Approved test profile <select id=limit onchange="refresh()"><option value=60>A · maximum 60% RH</option><option value=55>B · maximum 55% RH</option></select></label><div id=choices></div></section>
+<section><div id=meters></div><svg viewBox="0 0 660 116" id=chart></svg><small>Last 6 samples · probe 1 in teal · probe 2 in orange · dashed limit</small></section>
+<section id=diagnosis aria-live=polite></section>
+<section><h2>Recent decisions</h2><button onclick="log=[];refresh()">Restart log</button><ol id=historyList></ol></section>
+<script>
+const $=id=>document.getElementById(id)
+const cases=[
+['Handover',58,58,null],['High humidity',68,67,1200],['Probe drift',68,51,null],['Fan feedback lost',68,67,0],['Stale sample',null,54,null],['Door opened',62,61,1200],['Leak input',51,51,null]]
+let current=0,log=[]
+function diagnose(i,l){
+let [label,a,b,r]=cases[i],out=[]
+if(a===null)out.push('Stale probe 1. Check its power and link. Room state is uncertain.')
+else if(Math.abs(a-b)>5)out.push('Probe disagreement. Inspect placement and compare with an independent reference.')
+else if(a>l&&b>l)out.push('Both probes exceed the active humidity limit.')
+else if(a>l||b>l)out.push('One probe exceeds the limit. Verify locally.')
+else out.push('Both readings are within the active limit.')
+if(r===0)out.push('Rotation unconfirmed after start-up. Check the fan and feedback path.')
+if(r>0)out.push('Rotation detected. Airflow and recovery remain unverified.')
+if(i===5)out.push('Door open. This may explain the change, but does not establish its cause.')
+if(i===6)out.push('Water detected at the sensor. Source unknown.')
+return out}
+function refresh(){
+let i=current,l=+$('limit').value,[name,a,b,r]=cases[i],res=diagnose(i,l)
+$('choices').innerHTML=cases.map(([n],j)=>'<button class="'+(i===j?'on':'')+'" onclick="current='+j+';refresh()">'+n+'</button>').join('')
+$('meters').innerHTML=[['Probe 1',a===null?'Stale':a+'% RH'],['Probe 2',b+'% RH'],['Fan command',r===null?'OFF':'ON'],['Tachometer',r===null?'Idle':r+' rpm']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
+let Y=v=>105-(v-45)*3.7
+$('chart').innerHTML='<path d="M10 '+Y(l)+'H645" stroke="#849996" stroke-dasharray="6 6"/>'+[a,b].map((v,j)=>'<polyline fill="none" stroke="'+(j?'#d5862e':'#00776c')+'" stroke-width="3" points="'+Array.from({length:v===null?3:6},(_,k)=>(10+126*k)+','+Y(i===0?58:51+((v??51)-51)*k/5)).join(' ')+'"/>').join('')
+$('diagnosis').innerHTML='<h2>'+name+'</h2><strong>Fixed monitor · 60% RH, probe 1 only</strong><p>'+(a===null?'No fresh data':a>60?'High humidity':'Within limit')+'</p><strong>Active profile + health checks</strong><p>'+res.join(' ')+'</p>'
+log.unshift(name+' · '+l+'% limit · '+res.join(' '));$('historyList').innerHTML=log.slice(0,5).map(x=>'<li>'+x+'</li>').join('')}
+refresh()
+</script></html>
