@@ -2,7 +2,18 @@
 
 [Room model](predefence.html) · [Download the offline demo](https://github.com/akbbekbakytzankyzy-cloud/Smart-Storage-AI/raw/refs/heads/main/predefence.html)
 
-Open predefence.html in a browser to explore seven simulated scenarios. The industrial simulator is in index.html.
+Open **predefence.html** locally in a browser. This standalone 3D simulation uses procedural geometry and a Canvas renderer. Drag the room to rotate, scroll to zoom and select one of five devices to inspect its readings. The separate industrial simulator is in index.html.
+
+### Room demonstration
+
+1. Start with Handover. Profile A accepts 58% RH. Switch to B and wait for the next 2-second sample to confirm the deviation. Use Apply limits to change any of the three test profiles.
+2. Select Brief spike. The fixed monitor flags one reading over 60% RH. The profile rule requires two consecutive readings. Use High humidity to demonstrate a sustained excursion.
+3. Compare Probe mismatch, Fan feedback lost, Stale sample, Door opened, Leak input and High temperature. Fan feedback loss represents a completed start-up interval. Door opened starts at 95 seconds.
+4. Export the session CSV before closing. Each row includes the scenario, time, limits, sensor values and both decisions. A profile switch or scenario selection also records an immediate sample. The data is synthetic and does not establish accuracy on hardware.
+
+### Hardware integration planned
+
+ESP32 → Mosquitto → FastAPI → SQLite → browser. Proposed topics: `storage/room1/telemetry`, `storage/room1/status`, `storage/room1/command`. Local control limits must remain on the controller. No hardware commands are sent by the simulator.
 
 Graduation project: **AI-Assisted Embedded Smart Storage Room Automation System**.
 
