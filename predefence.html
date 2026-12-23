@@ -1,15 +1,35 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Storix · Room diagnostics</title><style>
-*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#f1f5f3;color:#10323a;font:16px/1.5 Arial}h1,h2,p{margin:0 0 12px}small{letter-spacing:1px}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-1.5px}section{background:white;margin-top:15px;padding:22px;border-radius:18px}button,select{font:inherit;background:white;color:inherit;border:1px solid #bbcfc7;border-radius:11px;padding:10px;margin:4px;cursor:pointer}button:hover,button.on{background:#bfea9f}#meters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}b{display:block;font-size:26px}#diagnosis{background:#10323a;color:white}#diagnosis strong{color:#bfea9f}li{margin:6px 0}svg{width:100%;height:115px}#readout{margin-top:12px} @media(max-width:650px){#meters{grid-template-columns:1fr 1fr}section{padding:15px}}</style>
-<small>STORIX AI &nbsp; / &nbsp; RULE-BASED SIMULATION</small><h1>Rented room diagnostics</h1>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#f1f5f3;color:#10323a;font:16px/1.5 Arial}h1,h2,p{margin:0 0 12px}small{letter-spacing:1px}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-1.5px}section{background:white;margin-top:15px;padding:22px;border-radius:18px}button,select{font:inherit;background:white;color:inherit;border:1px solid #bbcfc7;border-radius:11px;padding:10px;margin:4px;cursor:pointer}button:hover,button.on{background:#bfea9f}#meters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}b{display:block;font-size:26px}#diagnosis{background:#10323a;color:white}#diagnosis strong{color:#bfea9f}li{margin:6px 0}svg{width:100%;height:115px}#readout{margin-top:12px} @media(max-width:650px){#meters{grid-template-columns:1fr 1fr}section{padding:15px}}#scene{background:linear-gradient(135deg,#eaf3ef,#f6f8f3);border-radius:16px;display:grid;grid-template-columns:3fr 2fr;align-items:center;margin-top:14px;padding:16px}#scene svg{height:auto}#scene g[role]{cursor:pointer}#scene g[role]:hover circle,#scene g:focus circle{stroke:#10323a;stroke-width:4}#detail{padding:16px}#detail b{font-size:21px}#detail small{color:#246e64}#meters{margin-bottom:14px}button.on{color:white;background:#11675f}@media(max-width:680px){#scene{grid-template-columns:1fr}#detail{padding:6px}} </style>
+<small>STORIX AI &nbsp; / &nbsp; RULE-BASED SIMULATION</small><h1>Room 01 · Digital twin preview</h1>
 <p>All readings and limits are synthetic. No live hardware or trained model.</p>
-<section><label>Approved test profile <select id=limit onchange="refresh()"><option value=60>A · maximum 60% RH</option><option value=55>B · maximum 55% RH</option></select></label><div id=choices></div></section>
-<section><div id=meters></div><svg viewBox="0 0 660 116" id=chart></svg><small>Last 6 samples · probe 1 in teal · probe 2 in orange · dashed limit</small></section>
+<section><label>Approved test profile <select id=limit onchange="refresh()"><option value=60>A · maximum 60% RH</option><option value=55>B · maximum 55% RH</option></select></label><div id=choices></div><div id=scene><svg viewBox="0 0 480 330" aria-label="Interactive room diagram">
+<defs><g id="box"><path fill="#c49762" d="M0 0l36 16v35L0 35z"/><path fill="#ad7845" d="M36 16l36-16v35L36 51z"/><path fill="#f6d09b" d="M0 0l36-16L72 0 36 16z"/><path d="M15-7l36 16 7-3-36-16" fill="#fff2cd"/></g></defs>
+<path fill="#c4dcd5" d="M18 216L240 114 462 216 240 320Z"/><path fill="#9fbfb8" d="M18 216V92L240 8v106Z"/><path fill="#d6e6e3" d="M240 8l222 84v124L240 114Z"/>
+<path d="M66 192V89L203 35V131M65 137L204 81" stroke="#315761" fill="none" stroke-width="7"/>
+<use href="#box" x="73" y="156"/><use href="#box" x="147" y="123"/><use href="#box" x="73" y="102"/><use href="#box" x="147" y="69"/><use href="#box" x="212" y="221"/><use href="#box" x="289" y="188"/>
+<path id="door" d="M365 171V73L431 99V202Z" fill="#426a71"/><circle cx="378" cy="130" r="4" fill="white"/>
+<circle cx="295" cy="81" r="31" fill="#315761"/><path fill="#fff" d="M295 81q-32-29 0-24v24q29-32 24 0h-24q32 29 0 24v-24q-29 32-24 0Z"/>
+<path d="M354 233l-100 48" stroke="#547c81" stroke-width="7"/><g id="pins"></g></svg><div id=detail aria-live=polite></div></div><small>Select a numbered device to inspect its simulated state.</small></section>
+<section><div id=meters></div><svg viewBox="0 0 660 116" id=chart></svg><small>Illustrative trend · 6 samples · probe 1 in teal · probe 2 in orange · dashed limit</small></section>
 <section id=diagnosis aria-live=polite></section>
 <section><h2>Recent decisions</h2><button onclick="log=[];refresh()">Restart log</button><ol id=historyList></ol></section>
 <script>
 const $=id=>document.getElementById(id)
 const cases=[
 ['Handover',58,58,null],['High humidity',68,67,1200],['Probe drift',68,51,null],['Fan feedback lost',68,67,0],['Stale sample',null,54,null],['Door opened',62,61,1200],['Leak input',51,51,null]]
+let selected=0
+function room(i,l,a,b,r){
+let devices=[
+[112,146,'SHT31-D · Goods',a===null?'No fresh sample':a+'% RH · 22.0 °C','Compare both zones before attributing a difference to a sensor fault.',a===null||a>l],
+[345,143,'SHT31-D · Entrance',b+'% RH · '+(i===5?'23.8':'22.4')+' °C','Local changes near the door may differ from the goods zone.',b>l],
+[293,44,'12 V fan',r===null?'Command OFF':'ON · '+r+' rpm',r===0?'No speed signal after start-up. Inspect the fan and tachometer.':'A speed signal indicates rotation only.',r===0],
+[405,119,'MC-38 · Door',i===5?'Open · 95 s':'Closed','Example alert after 60 seconds open.',i===5],
+[296,262,'Floor strip',i===6?'Water detected':'Dry','The strip reports local water contact. Inspect the area to locate the source.',i===6]]
+$('pins').innerHTML=devices.map(([x,y,n,v,d,w],j)=>'<g role="button" tabindex="0" aria-label="'+n+'" onclick="selected='+j+';inspectRoom()" onkeydown="if(event.key===\'Enter\'){selected='+j+';inspectRoom()}"><circle cx="'+x+'" cy="'+y+'" r="17" stroke="white" stroke-width="'+(selected===j?5:2)+'" fill="'+(w?'#b84626':'#00685e')+'"/><text x="'+x+'" y="'+(y+6)+'" fill="white" font-size="17" text-anchor="middle">'+(j+1)+'</text></g>').join('')
+let [x,y,n,v,d,w]=devices[selected]
+$('detail').innerHTML='<small>0'+(selected+1)+' / '+(w?'CHECK':'STATUS')+'</small><h2>'+n+'</h2><b>'+v+'</b><p>'+d+'</p>'
+$('door').setAttribute('fill',i===5?'#cf7644':'#426a71')}
+function inspectRoom(){room(current,+$('limit').value,...cases[current].slice(1))}
 let current=0,log=[]
 function diagnose(i,l){
 let [label,a,b,r]=cases[i],out=[]
@@ -25,9 +45,9 @@ if(i===6)out.push('Water detected at the sensor. Source unknown.')
 return out}
 function refresh(){
 let i=current,l=+$('limit').value,[name,a,b,r]=cases[i],res=diagnose(i,l)
-$('choices').innerHTML=cases.map(([n],j)=>'<button class="'+(i===j?'on':'')+'" onclick="current='+j+';refresh()">'+n+'</button>').join('')
+$('choices').innerHTML=cases.map(([n],j)=>'<button class="'+(i===j?'on':'')+'" onclick="current='+j+';selected=[0,0,1,2,0,3,4][current];refresh()">'+n+'</button>').join('')
 $('meters').innerHTML=[['Probe 1',a===null?'Stale':a+'% RH'],['Probe 2',b+'% RH'],['Fan command',r===null?'OFF':'ON'],['Tachometer',r===null?'Idle':r+' rpm']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
-let Y=v=>105-(v-45)*3.7
+inspectRoom();let Y=v=>105-(v-45)*3.7
 $('chart').innerHTML='<path d="M10 '+Y(l)+'H645" stroke="#849996" stroke-dasharray="6 6"/>'+[a,b].map((v,j)=>'<polyline fill="none" stroke="'+(j?'#d5862e':'#00776c')+'" stroke-width="3" points="'+Array.from({length:v===null?3:6},(_,k)=>(10+126*k)+','+Y(i===0?58:51+((v??51)-51)*k/5)).join(' ')+'"/>').join('')
 $('diagnosis').innerHTML='<h2>'+name+'</h2><strong>Fixed monitor · 60% RH, probe 1 only</strong><p>'+(a===null?'No fresh data':a>60?'High humidity':'Within limit')+'</p><strong>Active profile + health checks</strong><p>'+res.join(' ')+'</p>'
 log.unshift(name+' · '+l+'% limit · '+res.join(' '));$('historyList').innerHTML=log.slice(0,5).map(x=>'<li>'+x+'</li>').join('')}
