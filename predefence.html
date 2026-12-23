@@ -166,11 +166,12 @@ let idx=$('profile').selectedIndex,p=profiles[idx], [lo,hi,l,h]=p,m=mode,door=m=
 let [a,b]=[[58,58],[68,67],[68,51],[68,67],[null,54],[62,61],[51,51],[53,53],age<1?[70,69]:[50,50]][m]
 if(!force&&drying>=0&&++drying>=2){drying=-1;extraWater=false;ack=false;eventNote('Two dry samples confirmed. Water alarm cleared.')}
 if(!force&&topDry>=0&&++topDry>=2){topDry=-1;topWet=false;topAck=false;eventNote('Overhead cable dry. Alarm cleared.')}
+if(m===0&&zone!==0){a=[58,50,52,55,54][zone];b=a+1}
 let leak=extraWater,fan=$('control').selectedIndex===1||($('control').selectedIndex===0&&(a>h||b>h||m===3))
 if(!fan||!lastCommand)fanAge=0;else if(!force)fanAge+=2
 lastCommand=fan
 let pending=fan&&fanAge<startDelay,rpm=fan?(pending?null:m===3?0:1200):null
-if(m===0&&zone!==0){a=[58,50,52,55,54][zone];b=a+1}let t=+( (m===7?29:22)+.2*Math.sin(age)).toFixed(1),u=+(t+(door?1.8:.4)).toFixed(1)
+let t=+( (m===7?29:22)+.2*Math.sin(age)).toFixed(1),u=+(t+(door?1.8:.4)).toFixed(1)
 let outside=(v,w)=>v<l||v>h||w<lo||w>hi,bad=a===null,diff=!bad&&Math.abs(a-b)>5,flags=[bad?2:+(diff||outside(a,t)),+(diff||outside(b,u)),rpm===0?2:0,door?1:0,leak?2:0,topWet?2:0]
 if(!force)dryBays();let reason=rackMessages()
 if(bad)reason.push('Goods probe stale. Check power and data link.')
