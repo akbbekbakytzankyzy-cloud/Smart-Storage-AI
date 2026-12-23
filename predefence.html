@@ -1,18 +1,69 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smart Storage Room Digital Model</title><style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.48 'Segoe UI',Arial,sans-serif;background:#f2f5f8;color:#14293e;font-variant-numeric:tabular-nums}header,.line,nav,main{max-width:1440px;margin:auto;padding:0 4vw}header,.line,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,.row{justify-content:space-between}header{height:68px;color:white}nav{gap:28px;background:white}nav button{padding:16px 0;border-radius:0;border:0;border-bottom:3px solid transparent}nav .on{color:#165bc0;border-color:#165bc0}button,select,input{cursor:pointer;background:white;color:#30465c;border:1px solid #d5dde6;border-radius:7px;font:600 14px 'Segoe UI',Arial;padding:10px 14px}button:hover{background:#e5eef9;color:#1254a1}.primary{background:#195bc2;color:white;border-color:#195bc2}header b{font-size:18px;letter-spacing:-.3px}header span{color:#c8d8ed;font-size:13px}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.3px}small,.sub{color:#5b7085;font-size:13px}.line{padding-top:23px;padding-bottom:19px}article,dialog{padding:21px;background:white;border:1px solid #dde4ec;border-radius:13px;box-shadow:0 2px 4px #15304e05}article{margin-bottom:16px;min-width:0}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}.status{padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600}#meters{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px;background:white;border:1px solid #dde4ec;border-radius:13px;padding:17px 0}#meters button{border:0;text-align:left;padding:0 22px;border-right:1px solid #e7edf3;border-radius:0;font-weight:400}#meters b{font-size:26px;display:block;letter-spacing:-.7px;margin:4px 0}#meters button:last-child{border:0}#stage{height:clamp(315px,29vw,470px);position:relative;overflow:hidden;background:radial-gradient(#fff,#d6dfe9);border-radius:8px;margin:16px 0 11px}#stage canvas,#front{width:100%;height:100%;touch-action:none;display:block}canvas{cursor:grab}.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:20px;color:white;font-size:12px;padding:5px 10px;box-shadow:0 3px 10px #06172750}#devices button{display:flex;justify-content:space-between;width:100%;align-items:center;text-align:left;gap:7px;padding:15px 0;border:0;border-bottom:1px solid #e7edf3;border-radius:0;font-size:14px}#devices i{display:inline-block;width:8px;height:8px;border-radius:10px;margin-right:9px}#summary{padding:15px;margin-top:16px;border-radius:8px;font-size:14px}#summary p{margin-top:5px}dialog{width:min(94vw,620px);max-height:90vh;color:inherit}dialog::backdrop{background:#0c233b80}dialog .row{margin-bottom:15px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}#choices button{text-align:left}.on:not(nav button){background:#e5f0ff;border-color:#70a5df}input{width:84px}label{display:block;margin:15px 0}#active,#caption{display:block;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #dce3ec}#history{max-height:260px;overflow:auto}#detail b{display:block;font-size:25px}#walk{margin-bottom:16px;background:#122d4a;color:white;padding:18px;border-radius:10px}#walk p{margin:6px 0 12px}li{padding:12px;border-bottom:1px solid #e4ebf3}#diagnosis p{margin:6px 0 14px}#chart{width:100%}[hidden]{display:none!important}@media(max-width:870px){.grid{grid-template-columns:1fr;gap:0}#meters{grid-template-columns:1fr 1fr;row-gap:16px}#meters button{padding:0 12px}header{height:auto;padding-block:12px;gap:4px}header b{font-size:16px}nav{gap:16px}article{padding:13px}.line{padding-top:14px}#stage{height:300px}.pin{font-size:10px;padding:4px 6px}h1{font-size:25px}}
-</style><div style="background:#102942"><header><b>Smart Storage Room Digital Model</b><span>SIMULATION &nbsp; / &nbsp; <span id=clock></span></span></header></div>
-<div style="background:white;border-bottom:1px solid #dce3eb"><nav><button id=tab0 onclick="tab(0)">Overview</button><button id=tab1 onclick="tab(1)">Trends & log</button><button id=tab2 onclick="tab(2)">Test scenarios</button></nav></div>
+.terminal{position:absolute;right:3%;top:58%;z-index:3;background:#142943;color:white;font-size:12px;padding:6px}#brief,#waterReport,#answer{background:#edf4fa;padding:15px;border-radius:9px;margin:16px 0}hr{border:0;border-top:1px solid #dee6ed;margin:22px 0}.equipment,.feeds{display:flex;align-items:center;gap:20px;margin-top:18px}.equipment svg{flex-shrink:0}#rotor{transform-origin:50px 50px}@keyframes spin{to{transform:rotate(360deg)}}#mobile{background:#102b44;color:white;padding:21px;white-space:pre-line;border-radius:18px;margin:14px 0}#tips{margin-top:12px}#tips button,#panel3 button,#panel4 button{margin:3px 0}.feeds{align-items:start;margin-bottom:20px}.feeds>div{flex:1}.screen{position:relative;background:#102943;margin-bottom:10px}.screen svg{width:100%;height:270px;display:block}.screen span{position:absolute;top:8px;left:8px;background:#122436db;color:white;padding:6px 10px}button:disabled{opacity:.48;cursor:default}@media(max-width:800px){.feeds{display:block}.terminal{top:65%}nav{gap:8px}nav button{padding:9px 3px}}</style><div style="background:#102942"><header><b>Smart Storage Room Digital Model</b><span>SIMULATION &nbsp; / &nbsp; <span id=clock></span></span></header></div>
+<div style="background:white;border-bottom:1px solid #dce3eb"><nav><button id=tab0 onclick="tab(0)">Overview</button><button id=tab1 onclick="tab(1)">Trends & log</button><button id=tab2 onclick="tab(2)">Test scenarios</button><button id=tab3 onclick="tab(3)">Door terminal</button><button id=tab4 onclick="tab(4)">Cameras</button></nav></div>
 <div class=line><div><div class=row><h1>Storage room 01</h1><span id=state class=status></span></div><div class=sub id=subtitle></div></div><div><button onclick="$('settings').showModal()">Edit profile</button> <button class=primary onclick="tour(0)">Start walkthrough</button></div></div>
 <main><section id=walk hidden></section>
-<section id=panel0><div id=meters></div><div class=grid><article><div class=row><h2>Room overview</h2><div><button id=toggleView onclick="three=!three;resetView()">Rotate in 3D</button> <button onclick="resetView()" id=reset hidden>Reset</button></div></div><div id=stage><canvas id=view></canvas><svg id=front viewBox="0 0 900 480" preserveAspectRatio="none"></svg></div><small id=hint></small></article>
+<section id=panel0><div id=meters></div><div class=grid><article><div class=row><h2>Room overview</h2><div><button id=toggleView onclick="three=!three;resetView()">Rotate in 3D</button> <button onclick="resetView()" id=reset hidden>Reset</button></div></div><div id=stage><button class=terminal onclick="tab(3)">Terminal ›</button><canvas id=view></canvas><svg id=front viewBox="0 0 900 480" preserveAspectRatio="none"></svg></div><small id=hint></small></article>
 <article><div class=row><h2>Device status</h2><small>5 devices</small></div><div id=devices></div><div id=summary aria-live=polite></div></article></div></section>
 <section id=panel1 hidden><article><div class=row><h2>Humidity over time</h2><button onclick="download()">Export CSV</button></div><p class=sub>Goods in blue · Entrance in amber · Dashed limits · Last 60 samples</p><svg id=chart viewBox="0 0 930 148"></svg></article><article><div class=row><h2>Session events</h2><button onclick="if(confirm('Clear local readings and events?'))clearLog()">Clear session</button></div><ol id=events></ol></article></section>
 <section id=panel2 hidden><div class=grid><article><div class=row><h2>Simulate a room event</h2><button id=pause onclick="toggle()">Pause</button></div><p>Select a condition to compare the same measurements under two monitoring methods.</p><div id=choices></div><button class=primary onclick="tab(0)">View in room</button></article><article><h2 id=current></h2><hr style="border:0;border-top:1px solid #dce3eb"><div id=diagnosis></div></article></div></section>
-<small>Simulated measurements every 2 seconds. No hardware connected. Export before closing to keep your session.</small></main>
+<section id=panel3 hidden><div class=grid><article><div class=row><h2>Entrance terminal</h2><button onclick="$('settings').showModal()">Storage settings</button></div><p class=sub>Room 01 · Local assistant · Simulated data</p><div id=brief role=status></div>
+<div class=row><h2>Ventilation</h2><select id=control onchange="command()"><option>Auto</option><option>On</option><option>Off</option></select></div>
+<div class=equipment><svg viewBox="0 0 100 100" width=80><circle cx=50 cy=50 r=48 fill="#142c43"/><g id=rotor fill="#96c8dd"><path transform="rotate(0 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/><path transform="rotate(60 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/><path transform="rotate(120 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/><path transform="rotate(180 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/><path transform="rotate(240 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/><path transform="rotate(300 50 50)" d="M50 50Q20 27 47 10Q62 13 54 44Z"/></g><circle cx=50 cy=50 r=10 fill="#6388aa"/></svg><div id=fanReport></div></div>
+<label>Start-up check after <input id=delay type=number min=2 max=20 step=2 value=4 onchange="setDelay()"> seconds</label>
+<button onclick="runCase(1)">Test high humidity</button> <button onclick="runCase(3)">Test missing speed signal</button> <button onclick="restore()">Restore feedback</button>
+<hr><h2>Water leak detector</h2><div id=waterReport></div>
+<button onclick="wetTest()">Simulate water</button> <button id=ack onclick="acknowledge()">Acknowledge</button> <button id=dry onclick="dryTest()">Simulate drying</button>
+<hr><button onclick="runCase(0)">Reset test conditions</button> <button onclick="tab(4)">Inspect cameras</button>
+</article><div><article><h2>Room assistant</h2><p class=sub>Instant rule-based answers. Optional on-device AI explains the latest readings.</p><div id=answer>Ask about the current readings, fan, water sensor or profile.</div><form onsubmit="event.preventDefault();ask($('query').value)"><input id=query style="width:74%" placeholder="What needs attention?" maxlength=200 required> <button class=primary>Ask</button></form><button id=aiBtn onclick="explain()">Ask on-device AI</button><small id=aiState></small><div id=tips><button onclick="ask('Room status')">Room status</button><button onclick="ask('Fan check')">Fan check</button><button onclick="ask('Leak check')">Leak check</button><button onclick="ask('Storage profile')">Storage profile</button><button onclick="ask('Camera views')">Camera views</button></div></article><article><h2>Phone preview</h2><div id=mobile></div><small id=pairInfo>Same-session preview. For a second device, run the optional local relay from GitHub.</small></article></div></div></section>
+<section id=panel4 hidden><article><div class=row><h2>Linked camera views</h2><button onclick="tab(3)">Entrance terminal</button></div><p class=sub>Two virtual views of the same simulated room. No real video or recording.</p><div class=feeds><div><div class=screen><svg id=cam0 viewBox="482 42 415 325" preserveAspectRatio="xMidYMid slice"></svg><span>CAM 01 · Entrance & fan</span></div><p id=camLabel0></p></div><div><div class=screen><svg id=cam1 viewBox="355 278 540 202" preserveAspectRatio="xMidYMid slice"></svg><span>CAM 02 · Floor & leak strip</span></div><p id=camLabel1></p></div></div><button onclick="start(5)">Open door</button> <button onclick="wetTest()">Simulate leak</button> <button onclick="runCase(0)">Reset</button></article></section><small>Simulated measurements every 2 seconds. No hardware connected. Export before closing to keep your session.</small></main>
 <dialog id=settings><div class=row><h2>Storage profile</h2><button onclick="$('settings').close()">Close</button></div><label>Choose stored goods &nbsp; <select id=profile onchange="loadProfile()"><option>Textiles</option><option>Paper records</option><option>Packaged goods</option></select></label><p class=sub>Selecting a profile applies it immediately. Edit the example limits below if needed.</p><label>Temperature (°C) &nbsp; <input type=number id=lo> to <input type=number id=hi></label><label>Relative humidity (%) &nbsp; <input type=number id=minH> to <input type=number id=maxH></label><button class=primary onclick="apply()">Apply limits</button><small id=active></small></dialog>
-<dialog id=info><div class=row><h2>Device readings</h2><button onclick="$('info').close()">Close</button></div><div id=detail></div><small id=caption></small><div id=history></div></dialog><script>let three=false
-function tab(i){if(i!==0)$("walk").hidden=true;for(let j=0;j<3;j++){$('tab'+j).className=i===j?'on':'';$('panel'+j).hidden=i!==j}if(log.length)draw()}
-let tourTimer;function tour(i){clearTimeout(tourTimer);tab(0);$('walk').hidden=i<0;if(paused)toggle();clearInterval(timer);timer=setInterval(()=>{if(!paused){age++;sample()}},2000);$('profile').selectedIndex=i>0?1:0;mode=i===2?3:0;age=0;selected=i===2?2:0;loadProfile();if(i<0)return
+<dialog id=info><div class=row><h2>Device readings</h2><button onclick="$('info').close()">Close</button></div><div id=detail></div><small id=caption></small><div id=history></div></dialog><script>let extraWater=false,ack=false,drying=-1,fanAge=0,lastCommand=false,startDelay=4,sessionNote='',lastAlert='',reply=''
+function eventNote(s){events.unshift(new Date().toLocaleTimeString()+' · '+s)}
+function setDelay(){startDelay=Math.max(2,Math.min(20,Math.round((+$('delay').value||4)/2)*2));$('delay').value=startDelay;eventNote('Start-up delay '+startDelay+' s');sample(true)}
+function command(){fanAge=0;eventNote('Fan control '+$('control').value);sample(true)}
+function runCase(i){if(paused)toggle();start(i)}
+function wetTest(){if(paused)toggle();extraWater=true;ack=false;drying=-1;eventNote('Water on floor strip');sample(true)}
+function acknowledge(){ack=true;eventNote('Operator acknowledged leak. Wet signal remains active.');sample(true)}
+function dryTest(){if(paused)toggle();drying=0;eventNote('Dry contact. Waiting for two dry samples.');sample(true)}
+function restore(){if(mode!==3){$('fanReport').textContent='Run the missing speed signal test first.';return}eventNote('Tachometer signal restored');mode=1;fanAge=startDelay;sample(true)}
+async function explain(){
+let q=$('query').value||'Explain the current status and what to inspect first.'
+ask(q)
+let snapshot=log.at(-1),model
+$('aiBtn').disabled=true
+try{
+if(!globalThis.LanguageModel||await LanguageModel.availability()!=='available')throw Error()
+$('aiState').textContent=' Generating locally…'
+model=await LanguageModel.create()
+let text=await model.prompt('You explain simulated storage room data. In 3 short sentences answer the operator using only the following snapshot. State uncertainty. No control actions or repair instructions. '+JSON.stringify({readings:snapshot.vals,profile:$('subtitle').textContent,fan:$('fanReport').textContent,water:$('waterReport').textContent,diagnosis:snapshot.csv[18]})+' Question: '+q)
+$('answer').textContent=snapshot.time+' · AI explanation · '+text
+$('aiState').textContent=' Snapshot only. Check current status.'
+}catch{$('aiState').textContent=' Local AI unavailable. Showing a rule-based answer.'}finally{model?.destroy();$('aiBtn').disabled=false}
+}
+function ask(q){
+$('aiState').textContent='';let a=q.toLowerCase(),r=log.at(-1),v=r.csv
+let msg=/leak|water|wet|протеч|вод|утеч/.test(a)?$('waterReport').textContent:/fan|ventilat|rpm|вентил|оборот/.test(a)?$('fanReport').textContent:/profil|limit|профил|товар|хранен/.test(a)?$('subtitle').textContent+'. Use Storage settings to adjust the illustrative limits. Check product documentation first.':/cam|video|камер/.test(a)?'Camera 01 shows the entrance and fan. Camera 02 covers the floor strip. Both views are simulated.':/humid|temp|влаж|темпер|sensor|датчик/.test(a)?'Goods: '+r.vals[0]+'. Entry: '+r.vals[1]+'. '+v[18]:/status|attention|problem|fault|error|статус|ошиб|неисправ|состоян|порядке/.test(a)?v[18]:'I can explain room status, humidity, fan feedback, water alarms, profiles and cameras.'
+$('answer').textContent=r.time+' · '+msg}
+function terminal(r,fan,rpm,leak,pending,result,alarm){
+let v=r.csv,wet=leak&&drying<0
+$('brief').textContent=result
+$('rotor').style.animation=rpm>0?'spin 1.2s linear infinite':'none'
+$('fanReport').textContent=(!fan?'Fan off. Auto requests ventilation when either probe exceeds the humidity ceiling.':pending?'ON requested. Checking rotation in '+(startDelay-fanAge)+' s.':rpm===0?'ON · 0 rpm reported. Rotation unconfirmed. Inspect the fan and tachometer link.':'ON · 1,200 rpm. Rotation confirmed. Airflow and drying are unverified.')
+$('waterReport').textContent=leak?(wet?'Water detected. Inspect the floor strip and nearby pipe joint. Source unconfirmed. '+(ack?'Acknowledged. Alarm remains active.':'Awaiting acknowledgement.'):'Contact dry. Verifying '+drying+' of 2 dry samples.'):'Strip dry. No water alarm.'
+$('ack').disabled=!wet||ack;$('dry').disabled=!wet
+$('mobile').textContent='ROOM 01     '+r.time+'\n'+$('state').textContent+'\n'+r.vals[0]+'\n'+(leak?$('waterReport').textContent:result)
+let content=$('front').innerHTML
+for(let i=0;i<2;i++){
+let cam=$('cam'+i),copy=content.replaceAll('id="','id="c'+i).replaceAll('url(#','url(#c'+i)
+if(cam.dataset.scene!==String(mode)+wet){cam.innerHTML=copy;cam.dataset.scene=String(mode)+wet}
+$('camLabel'+i).textContent=r.time+' · '+(i?$('waterReport').textContent:'Door '+r.vals[3]+' · '+$('fanReport').textContent)}
+if(location.pathname==='/console'&&location.hash.length>10)fetch('/state',{method:'POST',headers:{Authorization:'Bearer '+location.hash.slice(1)},body:JSON.stringify({time:r.time,profile:$('subtitle').textContent,status:$('state').textContent,readings:r.vals,fan:$('fanReport').textContent,water:$('waterReport').textContent,summary:result})}).then(res=>$('pairInfo').textContent=res.ok?'Local phone relay active. Use the viewer link in your terminal.':'Relay rejected update.').catch(()=>$('pairInfo').textContent='Phone relay offline.')
+}
+let three=false
+function tab(i){if(i!==0)$("walk").hidden=true;for(let j=0;j<5;j++){$('tab'+j).className=i===j?'on':'';$('panel'+j).hidden=i!==j}if(log.length)draw()}
+let tourTimer;function tour(i){clearTimeout(tourTimer);tab(0);$('walk').hidden=i<0;if(paused)toggle();clearInterval(timer);timer=setInterval(()=>{if(!paused){age++;sample()}},2000);$('profile').selectedIndex=i>0?1:0;extraWater=false;drying=-1;ack=false;fanAge=0;$('control').selectedIndex=0;mode=i===2?3:0;age=0;selected=i===2?2:0;loadProfile();if(i<0)return
 $('walk').innerHTML='<b>Step '+(i+1)+' of 3 &nbsp; / &nbsp; '+['Initial conditions','New tenant','Fan diagnosis'][i]+'</b><p>'+['Textiles allow up to '+profiles[0][3]+'% humidity in this example. Both sensors report 58%.','Paper records use a '+profiles[1][3]+'% upper limit. The same 58% reading is checked again after two seconds.','Humidity is high and the speed signal is missing. Inspect the motor and its feedback cable.'][i]+'</p><button onclick="tour('+(i===2?-1:i+1)+')">'+['Switch to paper records','Simulate fan failure','Finish and reset'][i]+'</button> <button onclick="tour(-1)">Exit</button>';if(i===1){let b=$('walk').querySelector('button');b.disabled=true;b.textContent='Waiting for next reading…';tourTimer=setTimeout(()=>{b.disabled=false;b.textContent='Simulate missing fan signal'},2200)}}
 function renderRoom(){
 let svg='<defs>'+[['wall','#c5d0d7','#7c909e'],['metal','#52677a','#132e43'],['floor','#8a979e','#d6dcde'],['kraft','#cfad83','#977451'],['lid','#608197','#354f62'],['beam','#f1a24a','#ae5416']].map(([id,a,b])=>'<linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>').join('')+'<pattern id="rib" width="19" height="20" patternUnits="userSpaceOnUse"><path stroke="#334552" opacity=".22" d="M1 0V20"/><path stroke="white" opacity=".28" d="M3 0V20"/></pattern><filter id="soft"><feGaussianBlur stdDeviation="8"/></filter></defs>'
@@ -36,7 +87,7 @@ rect(x,y-h,65,h,bin?'lid':'kraft',2);rect(x,y-h,65,4,bin?'#64839b':'#ddc09c');if
 rect(29,y,448,12,'beam');rect(29,y+12,448,4,'metal')}
 for(let x of [25,247,466]){rect(x,78,13,316,'metal');rect(x-3,387,20,8,'metal');for(let y=86;y<383;y+=13)rect(x+4,y,4,6,'#101e29',1)}
 rect(239,205,30,42,'#e6ebed',4);rect(244,212,20,11,'metal');rect(527,407,191,8,'metal')
-if(mode===6)svg+='<ellipse cx="634" cy="423" rx="90" ry="14" fill="#4aacc4" opacity=".75"/>'
+if((extraWater&&drying<0))svg+='<ellipse cx="634" cy="423" rx="90" ry="14" fill="#4aacc4" opacity=".75"/>'
 $('front').innerHTML=svg}
 function overview(r,alarm,exceed,result,profile,p){
 $('clock').textContent=r.time+(paused?' · Paused':'');$('subtitle').textContent=profile+'   /   '+p[0]+'–'+p[1]+' °C   /   '+p[2]+'–'+p[3]+'% relative humidity'
@@ -44,9 +95,9 @@ let color=alarm?'#a53025':exceed?'#905a0c':'#096851',bg=alarm?'#fff0eb':exceed?'
 $('state').textContent=alarm?'Action required':exceed?'Checking reading':'Normal'
 for(let id of ['state','summary'])Object.assign($(id).style,{color,background:bg})
 $('summary').innerHTML='<b>'+(alarm?'Inspection required':exceed?'Checking again in 2 seconds':'Conditions stable')+'</b><p>'+result+'</p>'
-$('meters').innerHTML=[['Goods temperature',r.a===null?'No data':r.csv[8]+' °C','Target '+p[0]+'–'+p[1]+' °C',0],['Goods humidity',r.a===null?'No data':r.a+'%','Target '+p[2]+'–'+p[3]+'%',0],['Entry humidity',r.b+'%',r.csv[10]+' °C at entrance',1],['Ventilation',r.csv[12]?r.csv[13]+' rpm':'Standby',r.csv[12]?'Command on':'Command off',2]].map(([n,v,d,j])=>'<button onclick="pick('+j+')">'+n+'<b>'+v+'</b><small>'+d+'</small></button>').join('')
-$('current').textContent=cases[mode]
-if(last!==mode){renderRoom();last=mode}}
+$('meters').innerHTML=[['Goods temperature',r.a===null?'No data':r.csv[8]+' °C','Target '+p[0]+'–'+p[1]+' °C',0],['Goods humidity',r.a===null?'No data':r.a+'%','Target '+p[2]+'–'+p[3]+'%',0],['Entry humidity',r.b+'%',r.csv[10]+' °C at entrance',1],['Ventilation',r.csv[12]?(r.csv[13]===null?'Starting':r.csv[13]+' rpm'):'Standby',r.csv[12]?'Command on':'Command off',2]].map(([n,v,d,j])=>'<button onclick="pick('+j+')">'+n+'<b>'+v+'</b><small>'+d+'</small></button>').join('')
+$('current').textContent=extraWater?'Water detected':cases[mode]
+if(last!==mode+':'+extraWater+':'+(drying>=0)){renderRoom();last=mode+':'+extraWater+':'+(drying>=0)}}
 let last=-1
 
 const $=id=>document.getElementById(id),profiles=[[18,25,35,60],[18,25,35,55],[15,23,40,65]],fields=['lo','hi','minH','maxH'],names=['Goods','Entry','Fan','Door','Leak'],colors=['#087467','#ae6300','#bb3530'],cases=['Tenant change','High humidity','Sensors disagree','Fan speed signal lost','Sensor offline','Door opened','Water detected','High temperature','Brief spike']
@@ -54,25 +105,31 @@ let mode=0,selected=0,age=0,paused=false,log=[],events=[],sig='',timer,step=0
 function loadProfile(){let p=profiles[$('profile').selectedIndex];fields.forEach((id,i)=>$(id).value=p[i]);sample(true)}
 function apply(){let p=fields.map(id=>$(id).valueAsNumber);if(!p.every(Number.isFinite)||p[0]>=p[1]||p[2]>=p[3]||p[2]<0||p[3]>100)return alert('Enter increasing ranges. Humidity must be between 0 and 100%.');profiles[$('profile').selectedIndex]=p;sample(true);$("settings").close()}
 function toggle(){paused=!paused;$('clock').textContent=log.at(-1).time+(paused?' · Paused':'');$('pause').textContent=paused?'Resume':'Pause'}
-function start(i){$('walk').hidden=true;mode=i;age=0;selected=[0,0,1,2,0,3,4,1,0][i];sample(true)}
+function start(i){if(i===6){wetTest();$('current').textContent='Water detected';return}fanAge=0;$('control').selectedIndex=0;if(i===0){extraWater=false;ack=false;drying=-1;eventNote('Simulation reset')}$('walk').hidden=true;mode=i;age=0;selected=[0,0,1,2,0,3,4,1,0][i];sample(true)}
 function clearLog(){log=[];events=[];step=0;start(0)}
 function sample(force=false){
-let idx=$('profile').selectedIndex,p=profiles[idx], [lo,hi,l,h]=p,m=mode,fan=[1,3,5].includes(m),rpm=fan?(m===3?0:1200):null,door=m===5,leak=m===6
+let idx=$('profile').selectedIndex,p=profiles[idx], [lo,hi,l,h]=p,m=mode,door=m===5
 let [a,b]=[[58,58],[68,67],[68,51],[68,67],[null,54],[62,61],[51,51],[53,53],age<1?[70,69]:[50,50]][m]
+if(!force&&drying>=0&&++drying>=2){drying=-1;extraWater=false;ack=false;eventNote('Two dry samples confirmed. Water alarm cleared.')}
+let leak=extraWater,fan=$('control').selectedIndex===1||($('control').selectedIndex===0&&(a>h||b>h||m===3))
+if(!fan||!lastCommand)fanAge=0;else if(!force)fanAge+=2
+lastCommand=fan
+let pending=fan&&fanAge<startDelay,rpm=fan?(pending?null:m===3?0:1200):null
 let t=+( (m===7?29:22)+.2*Math.sin(age)).toFixed(1),u=+(t+(door?1.8:.4)).toFixed(1)
 let outside=(v,w)=>v<l||v>h||w<lo||w>hi,bad=a===null,diff=!bad&&Math.abs(a-b)>5,flags=[bad?2:+(diff||outside(a,t)),+(diff||outside(b,u)),rpm===0?2:0,door?1:0,leak?2:0]
 let reason=[]
 if(bad)reason.push('Goods probe stale. Check power and data link.')
 if(diff)reason.push('Probes differ by more than 5 RH points. Check placement and reference readings.')
 let exceed=(!bad&&outside(a,t))||outside(b,u)
-let key=[idx,...p,m].join('/'),prev=log.at(-1),count=exceed?(prev?.key===key&&!force?prev.count+1:1):0
+let key=[idx,...p,m===3?1:m].join('/'),prev=log.at(-1),count=exceed?(prev?.key===key?Math.max(1,prev.count+(force?0:1)):1):0
 if(exceed)reason.push((count>=2?'Persistent deviation':'Outside range · waiting for a second sample')+' at '+[!bad&&outside(a,t)?'goods':'',outside(b,u)?'entry':''].filter(Boolean).join(' and ')+'.')
+if(pending)reason.push("Waiting for fan feedback.")
 if(rpm===0)reason.push('Fan ON after start-up, 0 rpm. Check motor and tachometer connection.')
 if(door)reason.push('Door open for '+(95+age*2)+' s. Check access.')
-if(leak)reason.push('Water contact detected at the floor strip. Source unknown.')
+if(leak)reason.push(drying>=0?'Verifying dry contact.':ack?'Water still detected. Alarm acknowledged.':'Water detected. Check the floor strip and possible source.')
 let fixed=bad?'No fresh data':a>60?'High humidity':'Within limit',result=reason.join(' ')||'Both zones within limits. No equipment warnings.',alarm=bad||diff||rpm===0||door||leak||count>=2
-let vals=[bad?'No data':t+' °C / '+a+'%',u+' °C / '+b+'%',fan?'ON / '+rpm+' rpm':'OFF',door?'Open':'Closed',leak?'Wet':'Dry'],time=new Date().toLocaleTimeString('en-GB'),profile=['Textiles','Paper records','Packaged goods'][idx]
-let row={time,key,count,vals,flags,a,b,h,l,csv:[++step,new Date().toISOString(),cases[m],profile,...p,bad?'':t,a,u,b,fan,rpm,door,leak,fixed,alarm,result]};log.push(row)
+let vals=[bad?'No data':t+' °C / '+a+'%',u+' °C / '+b+'%',pending?'Starting':fan?'ON / '+rpm+' rpm':'OFF',door?'Open':'Closed',leak?(drying>=0?'Verifying':'Wet'):'Dry'],time=new Date().toLocaleTimeString('en-GB'),profile=['Textiles','Paper records','Packaged goods'][idx]
+let row={time,key,count,vals,flags,a,b,h,l,csv:[++step,new Date().toISOString(),cases[m],profile,...p,bad?'':t,a,u,b,fan,rpm,door,leak,fixed,alarm,result,ack,drying,$('control').value]};log.push(row)
 let next=key+result.replace(/\d+ s/g,'s')
 if(force||sig!==next)events.unshift(time+' · '+profile+' · '+cases[m]+' · '+result)
 sig=next
@@ -84,7 +141,7 @@ $('events').innerHTML=events.slice(0,100).map(v=>'<li>'+v+'</li>').join('')
 let history=log.slice(-60),chart=''
 for(let y of [0,25,50,75,100])chart+='<text x="0" y="'+(137-y*1.2)+'" fill="#516a80">'+y+'%</text><path d="M50 '+(132-y*1.2)+'H920" stroke="#dae3eb"/>'
 for(let k of ['l','h','a','b'])history.forEach((r,j)=>{if(r[k]==null)return;let x=54+j*14.5,y=132-r[k]*1.2,c=k==='a'?'#2065aa':k==='b'?'#d68c23':'#8093a6';if(j&&history[j-1][k]!=null)chart+='<path stroke="'+c+'" stroke-width="2" '+(k==='h'||k==='l'?'stroke-dasharray="4 3"':'')+' d="M'+(x-14.5)+' '+(132-history[j-1][k]*1.2)+'L'+x+' '+y+'"/>';chart+='<circle cx="'+x+'" cy="'+y+'" r="2" fill="'+c+'"/>'})
-$('chart').innerHTML=chart;inspect();draw()
+$('chart').innerHTML=chart;inspect();draw();terminal(row,fan,rpm,leak,pending,result,alarm)
 }
 function inspect(){let r=log.at(-1),j=selected
 $('devices').innerHTML=names.map((v,i)=>'<button onclick="pick('+i+')"><span><i style="background:'+colors[r.flags[i]]+'"></i>'+['Goods probe','Entry probe','Fan','Entrance door','Leak strip'][i]+'</span><span>'+r.vals[i]+' ›</span></button>').join('')
@@ -93,7 +150,7 @@ $('detail').innerHTML='<strong>'+n+'</strong><b>'+r.vals[j]+'</b>'+['Normal','Wa
 $('caption').textContent=n+' · last 30 samples'
 $('history').innerHTML='<table><tr><th>Time</th><th>Profile</th><th>Reading</th></tr>'+log.slice(-30).reverse().map(s=>'<tr><td>'+s.time+'</td><td>'+s.csv[3]+'</td><td>'+s.vals[j]+'</td></tr>').join('')+'</table>'}
 function pick(i){selected=i;inspect();draw();$('info').showModal()}
-function download(){let csv='seq,utc,scenario,profile,minC,maxC,minRH,maxRH,goodsC,goodsRH,entryC,entryRH,fanOn,rpm,doorOpen,water,fixed,alarm,diagnosis\n'+log.map(r=>r.csv.map(v=>'"'+(v??'')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='simulated-room.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(){let csv='seq,utc,scenario,profile,minC,maxC,minRH,maxRH,goodsC,goodsRH,entryC,entryRH,fanOn,rpm,doorOpen,water,fixed,alarm,diagnosis,acknowledged,dryCount,fanControl\n'+log.map(r=>r.csv.map(v=>'"'+(v??'')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='simulated-room.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 const canvas=$('view'),ctx=canvas.getContext('2d'),pins=names.map((n,i)=>{let e=document.createElement('button');e.className='pin';e.onclick=()=>pick(i);$('stage').appendChild(e);return e})
 let yaw=-.54,pitch=.54,zoom=1,drag=null
@@ -136,7 +193,7 @@ box(3.07,1,-2.55,.16,.06,.06,steel,-4)
 box(-3.8,1.74,.65,.19,1.2,1.2,steel,-6)
 for(let n=0;n<9;n++)box(-3.58,1.82+n*.123,.68,.05,.045,1.13,cold,-5)
 box(-.95,1.33,-1.48,.24,.35,.12,cold,3);box(3.5,1.37,-2.68,.24,.35,.12,cold,3)
-box(.55,.025,2,1.8,.045,.08,mode===6?['#dc4935','#bc4433','#9b3322']:steel)
+box(.55,.025,2,1.8,.045,.08,(extraWater&&drying<0)?['#dc4935','#bc4433','#9b3322']:steel)
 faces.sort((a,b)=>a[0]-b[0]);for(let [,p,col] of faces){ctx.beginPath();p.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(22,48,68,.14)';ctx.lineWidth=.65;ctx.stroke()}
 let r=log.at(-1);[[-.8,1.5,-1.3],[3.6,1.5,-2.5],[-3.5,2.35,1.2],[2.45,2.73,-2.6],[1.42,.15,2]].forEach((p,i)=>{let [x,y]=project(p),e=pins[i];e.textContent=names[i];Object.assign(e.style,{left:Math.max(33,Math.min(w-33,x))+'px',top:Math.max(18,Math.min(h-18,y))+'px',background:colors[r.flags[i]],outline:i===selected?'3px solid #86c9fb':'1px solid white'})})}
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)}
