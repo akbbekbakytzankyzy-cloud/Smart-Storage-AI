@@ -4,9 +4,15 @@
 
 Open **predefence.html** locally in a browser. This standalone 3D simulation uses procedural geometry and a Canvas renderer. Drag the room to rotate, scroll to zoom and select one of five devices to inspect its readings. The separate industrial simulator is in index.html.
 
+### Door terminal and mobile viewer
+
+Open Door terminal to change test limits and fan control. Test high humidity and wait for the start-up check. Simulate missing feedback, then restore it. Acknowledge a water event and simulate drying. The warning clears after two dry samples. Cameras are linked illustrations, not video. Assistant answers use rules unless you explicitly request local AI and the browser already has a compatible model available.
+
+Optional phone display for simulated data only: extract the repository ZIP, install Node.js and run `node room-relay.mjs` from the extracted folder. Open the Laptop link printed in the terminal. Open the Phone link on the same trusted private Wi-Fi network. Keep both URLs private. The viewer uses local HTTP, is read-only, and reports stale data after seven seconds. No push notifications or actual cameras. Stop with Ctrl+C. Do not expose these ports to the internet.
+
 ### Room demonstration
 
-1. Start with Handover. Profile A accepts 58% RH. Switch to B and wait for the next 2-second sample to confirm the deviation. Use Apply limits to change any of the three test profiles.
+1. Start with Tenant change. Textiles accepts 58% RH. Switch to Paper records and wait for the next 2-second sample to confirm the deviation. Use Apply limits to change any of the three test profiles.
 2. Select Brief spike. The fixed monitor flags one reading over 60% RH. The profile rule requires two consecutive readings. Use High humidity to demonstrate a sustained excursion.
 3. Compare Probe mismatch, Fan feedback lost, Stale sample, Door opened, Leak input and High temperature. Fan feedback loss represents a completed start-up interval. Door opened starts at 95 seconds.
 4. Export the session CSV before closing. Each row includes the scenario, time, limits, sensor values and both decisions. A profile switch or scenario selection also records an immediate sample. The data is synthetic and does not establish accuracy on hardware.
