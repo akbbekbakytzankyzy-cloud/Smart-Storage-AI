@@ -1,4 +1,8 @@
-# Storix AI · Industrial operations simulator
+# Smart Storage Room Digital Model
+
+[Room model](predefence.html) · [Download the offline demo](https://github.com/akbbekbakytzankyzy-cloud/Smart-Storage-AI/raw/refs/heads/main/predefence.html)
+
+Open predefence.html in a browser to explore seven simulated scenarios. The industrial simulator is in index.html.
 
 Graduation project: **AI-Assisted Embedded Smart Storage Room Automation System**.
 
